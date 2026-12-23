@@ -14,7 +14,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:130px}
-body{font-family:Manrope,system-ui,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:Manrope,system-ui,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;padding-bottom:96px}
 a{color:inherit;text-decoration:none}
 button,input{font-family:inherit}
 img{max-width:100%;display:block}
@@ -43,7 +43,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,106,19,.6)}70%{box-shadow:0 0 0 10px rgba(255,106,19,0)}100%{box-shadow:0 0 0 0 rgba(255,106,19,0)}}
 @keyframes pop{from{opacity:0;transform:scale(.55) rotate(-14deg)}to{opacity:1;transform:none}}
-@keyframes swapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes nudge{50%{transform:translateY(5px)}}
 .ani-bob{animation:bob 2.4s ease-in-out infinite}
 .ani-sway{animation:sway 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 .ani-beat{animation:beat 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -82,19 +82,22 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .hero h1 span{color:var(--o)}
 .hero-desc{font-size:18px;color:#d8d8de;max-width:620px}
 .lbl{font-size:13px;color:#c9c9d0;margin-bottom:8px;font-weight:600}
-.aud-wrap{margin-top:26px}
-.aud{display:inline-flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:5px}
-.aud button{border:0;background:transparent;color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;cursor:pointer;transition:background .25s,color .25s}
-.aud button:hover{background:rgba(255,255,255,.1)}
-.aud button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 
-/* Панель под переключателем: текст меняется с анимацией */
-.aud-panel{display:flex;gap:16px;align-items:flex-start;margin-top:18px;max-width:560px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-left:4px solid var(--o);border-radius:16px;padding:18px 20px}
-.ap-ico{width:52px;height:52px;border-radius:14px;background:var(--o);display:grid;place-items:center;flex-shrink:0;box-shadow:0 10px 24px -12px rgba(255,106,19,.9)}
-.ap-ico svg{width:26px;height:26px;color:#fff}
-.ap-txt b{display:block;font-size:19px;font-weight:800;margin-bottom:6px;color:#fff;letter-spacing:-.01em}
-.ap-txt p{font-size:17px;line-height:1.5;color:#e6e6ec}
-.ap-txt.swap{animation:swapIn .55s cubic-bezier(.2,.7,.2,1)}
+/* Выбор дорожки: две кнопки */
+.tpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:640px}
+.tp{position:relative;display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);color:#fff;border-radius:16px;padding:16px 18px;cursor:pointer;transition:background .3s,border-color .3s,color .3s,transform .3s,box-shadow .3s}
+.tp:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)}
+.tp b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.tp small{display:block;font-size:13px;opacity:.8;line-height:1.35;margin-top:3px}
+.tp-ico{width:44px;height:44px;border-radius:12px;background:rgba(255,106,19,.22);color:#ffb384;display:grid;place-items:center;flex-shrink:0;transition:background .3s,color .3s}
+.tp-ico svg{width:22px;height:22px}
+.tp[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 18px 36px -18px rgba(255,106,19,.9)}
+.tp[aria-pressed="true"] .tp-ico{background:var(--o);color:#fff}
+.tp[aria-pressed="true"] .tp-ico svg{animation:bob 2s ease-in-out infinite}
+.tp[aria-pressed="true"] small{opacity:.75}
+.tp[aria-pressed="true"]::after{content:"✓";position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--o);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.tp-hint{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:#d8d8de}
+.tp-hint span{display:inline-block;color:#ffb384;font-weight:800;animation:nudge 1.6s ease-in-out infinite}
 
 .scheme{margin-top:22px}
 .sw{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px;width:min(100%,440px)}
@@ -110,24 +113,32 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .plate{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:10px}
 .plate svg{width:18px;height:18px;color:#ffb384}
 
+/* Дорожки под героем */
+.track[hidden]{display:none}
+.swbar{display:flex;justify-content:center;margin-top:36px}
+.swbtn{border-radius:99px;padding:12px 22px}
+
 /* Полоса «Единый склад» */
 .banner{background:var(--o);color:#fff;padding:18px 0}
 .banner p{font-size:16px}
 .banner b{font-weight:800}
 
-/* Иконки, которые меняются от выбора аудитории */
+/* Иконки, которые меняются от выбора дорожки */
 .iw{display:grid;place-items:center;width:26px;height:26px;animation:pop .55s cubic-bezier(.2,.8,.2,1)}
 .iw svg{width:26px;height:26px}
 body[data-aud="new"] .iw-e{display:none}
 body[data-aud="exp"] .iw-n{display:none}
+
+/* Карточки */
+.ibox{width:52px;height:52px;border-radius:14px;background:var(--o-soft);color:var(--o2);display:grid;place-items:center;transition:transform .3s,background .4s,color .4s}
+body[data-aud="exp"] .ibox{background:#ffe0cb;color:#b8410a}
+.ibox svg{width:26px;height:26px}
 
 /* Узнаёте себя */
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;outline:none;transition:box-shadow .3s,border-color .3s,transform .3s}
 .pcard:hover,.pcard:focus-visible{box-shadow:0 18px 40px -22px rgba(23,23,28,.35);border-color:#ffd2b5;transform:translateY(-4px)}
 .pcard.open{border-color:var(--o)}
-.ibox{width:52px;height:52px;border-radius:14px;background:var(--o-soft);color:var(--o2);display:grid;place-items:center;transition:transform .3s,background .4s,color .4s}
-body[data-aud="exp"] .ibox{background:#ffe0cb;color:#b8410a}
 .pcard:hover .ibox{transform:scale(1.06)}
 .pcard h3{font-size:17px;margin:16px 0 8px;line-height:1.3}
 .pain{color:var(--mut);font-size:15px}
@@ -139,7 +150,7 @@ body[data-aud="exp"] .ibox{background:#ffe0cb;color:#b8410a}
 .more i{font-style:normal;font-size:18px;margin-left:6px;transition:transform .3s;display:inline-block}
 .pcard.open .more i{transform:rotate(45deg)}
 
-/* Проведём за руку */
+/* Дорожка «Проведём за руку» */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
 .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .3s,box-shadow .3s}
 .step:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(23,23,28,.35)}
@@ -153,7 +164,7 @@ body[data-aud="exp"] .ibox{background:#ffe0cb;color:#b8410a}
 .checklist li{position:relative;padding-left:26px;font-size:15px}
 .checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--o);font-weight:800}
 
-/* Доверие */
+/* Дорожка «Почему можно доверять» */
 .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
 .tcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .3s,box-shadow .3s}
 .tcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(23,23,28,.35)}
@@ -238,22 +249,28 @@ footer{background:#0f0f13;color:#c9c9d0;padding:48px 0 32px;font-size:14px}
 footer h4{color:#fff;font-size:15px;margin-bottom:10px}
 footer a:hover{color:#ffb384}
 footer .flist{display:grid;gap:6px}
+footer .addr{margin-top:12px;color:#e6e6ec;line-height:1.5}
+footer .addr b{color:#fff}
 footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;opacity:.7}
 
-/* Липкие элементы */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--ink);color:#fff;transform:translateY(100%);transition:transform .35s ease;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.sticky.show{transform:none}
+/* Закреплённая панель связи (видна всегда) */
+.fixbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:46;display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 18px 40px -14px rgba(23,23,28,.5);width:max-content;max-width:calc(100vw - 24px)}
+.fixbar .btn{padding:11px 16px;font-size:14px}
+
+/* Итог калькулятора (появляется над панелью связи) */
+.sticky{position:fixed;left:0;right:0;bottom:84px;z-index:45;background:var(--ink);color:#fff;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky.show{opacity:1;visibility:visible;transform:none}
 .sticky .st-btns{display:flex;gap:8px;align-items:center}
 .sticky .btn{padding:10px 14px;font-size:14px}
 .sticky .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .st-x{width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
-.mbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 12px;gap:8px}
-.mbar .btn{flex:1;padding:12px 10px}
-.totop{position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:14px;background:var(--o);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -10px rgba(255,106,19,.8);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s;z-index:44}
+
+.totop{position:fixed;right:20px;bottom:96px;width:48px;height:48px;border-radius:14px;background:var(--o);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -10px rgba(255,106,19,.8);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s,bottom .3s;z-index:44}
 .totop:hover{background:var(--o2)}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
-body.sticky-on .totop{bottom:96px}
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:60;font-size:14px;max-width:90vw;text-align:center}
+body.sticky-on .totop{bottom:160px}
+.totop svg{width:22px;height:22px;stroke-width:2.2}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:60;font-size:14px;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* Адаптив */
@@ -278,19 +295,20 @@ body.sticky-on .totop{bottom:96px}
   .sec{padding:56px 0}
   .hero{padding:44px 0 56px}
   .hero-desc{font-size:16px}
-  .aud-panel{padding:16px}
-  .ap-txt b{font-size:17px}
-  .ap-txt p{font-size:16px}
+  .tpick{grid-template-columns:1fr}
+  .tp{padding:14px 16px}
   .cta-row .btn{width:100%}
   .cta-row .link-btn{width:100%;text-align:center}
   .vfields{grid-template-columns:1fr 1fr 1fr;gap:6px}
   .fgrid{grid-template-columns:1fr}
-  .mbar{display:flex}
-  body{padding-bottom:72px}
-  body.sticky-on .mbar{display:none}
-  .totop{bottom:88px;right:14px}
-  .sticky{padding:10px 12px}
+  body{padding-bottom:78px}
+  .fixbar{width:calc(100% - 20px);bottom:10px;justify-content:space-between;padding:6px}
+  .fixbar .btn{flex:1;padding:12px 6px;font-size:14px}
+  .totop{bottom:76px;right:12px}
+  body.sticky-on .totop{bottom:150px}
+  .sticky{bottom:70px;padding:10px 12px}
   .sticky .st-btns .btn{padding:9px 10px;font-size:13px}
+  .toast{bottom:86px}
   .inp{width:74px}
 }
 </style>
@@ -326,23 +344,18 @@ body.sticky-on .totop{bottom:96px}
     <h1>Фулфилмент для <span>Wildberries и Ozon</span></h1>
     <p class="hero-desc">Приёмка, маркировка, упаковка и отгрузка по схемам FBS и FBO. Работаем с продавцами из России и стран СНГ. Принимаем партии от 100 единиц.</p>
 
-    <div class="aud-wrap">
-      <div class="lbl">Вы впервые или уже работали с другим ФФ?</div>
-      <div class="aud" role="group" aria-label="Ваш опыт">
-        <button type="button" data-aud="new" aria-pressed="true">Я новичок</button>
-        <button type="button" data-aud="exp" aria-pressed="false">Работал с другим ФФ</button>
-      </div>
-      <div class="aud-panel" id="audPanel">
-        <div class="ap-ico">
-          <span class="iw iw-n"><svg class="ani-sway" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
-          <span class="iw iw-e"><svg class="ani-sway" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        </div>
-        <div class="ap-txt" id="apTxt">
-          <b id="apTitle">Проведём за руку</b>
-          <p id="apText">Поможем с нуля: подскажем схему FBS или FBO, посчитаем стоимость и проведём до первой отгрузки на Wildberries и Ozon.</p>
-        </div>
-      </div>
+    <div class="lbl" style="margin-top:26px">С чего начнём? Выберите вашу ситуацию</div>
+    <div class="tpick" role="group" aria-label="Ваша ситуация">
+      <button type="button" class="tp" data-aud="new" aria-pressed="true" aria-controls="track-new">
+        <span class="tp-ico"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>
+        <span><b>Я новичок</b><small>Проведём по шагам: от звонка до первой отгрузки</small></span>
+      </button>
+      <button type="button" class="tp" data-aud="exp" aria-pressed="false" aria-controls="track-exp">
+        <span class="tp-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span><b>Работал с другим ФФ</b><small>Покажем гарантии и как мы закрываем риски</small></span>
+      </button>
     </div>
+    <p class="tp-hint"><span>↓</span> Ниже появится нужная дорожка</p>
 
     <div class="scheme">
       <div class="lbl">Схема работы</div>
@@ -369,12 +382,115 @@ body.sticky-on .totop{bottom:96px}
   </div>
 </section>
 
+<!-- Дорожка: показывается одна, выбранная в герое -->
+<section class="sec sec-alt" id="track">
+  <div class="wrap">
+
+    <div class="track" id="track-new" data-track="new">
+      <div class="head reveal">
+        <h2 class="h2">Проведём за руку</h2>
+        <p class="sub">Четыре шага от звонка до первой отгрузки. На каждом шаге вы знаете, что будет дальше.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal" style="--d:0s">
+          <span class="num">01</span>
+          <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+          <h3>Звонок или сообщение</h3>
+          <p>Расскажете, что продаёте и на каких маркетплейсах. Ответим в течение 10 минут.</p>
+        </div>
+        <div class="step reveal" style="--d:.08s">
+          <span class="num">02</span>
+          <div class="ibox"><svg class="ani-sway" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div>
+          <h3>Разбор товара и расчёт</h3>
+          <p>Смотрим габариты и категорию, подбираем схему FBS или FBO. Стоимость считаем в калькуляторе.</p>
+        </div>
+        <div class="step reveal" style="--d:.16s">
+          <span class="num">03</span>
+          <div class="ibox"><svg class="ani-beat" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg></div>
+          <h3>Первая партия</h3>
+          <p>Привозите товар (партии от 100 единиц). Проверяем приёмку и работу с остатками, вы видите результат.</p>
+        </div>
+        <div class="step reveal" style="--d:.24s">
+          <span class="num">04</span>
+          <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+          <h3>Первая отгрузка</h3>
+          <p>Собираем и отправляем заказы на маркетплейс. Дальше работаем по согласованному графику.</p>
+        </div>
+      </div>
+      <div class="checklist reveal">
+        <div>
+          <h3>Что подготовить к звонку</h3>
+          <p>Этого достаточно, чтобы мы сразу назвали стоимость и сроки.</p>
+        </div>
+        <ul>
+          <li>Список товаров: артикулы или названия</li>
+          <li>Габариты и вес упаковки одной единицы</li>
+          <li>Категории товара</li>
+          <li>Схема: FBS (заказы со склада) или FBO (поставка на склад маркетплейса)</li>
+          <li>Желаемые сроки первой отгрузки</li>
+        </ul>
+        <a class="btn btn-primary" href="tel:+79776946400">Позвонить и обсудить</a>
+      </div>
+      <div class="swbar">
+        <button type="button" class="btn btn-ghost swbtn" data-aud="exp">Я работал с другим ФФ →</button>
+      </div>
+    </div>
+
+    <div class="track" id="track-exp" data-track="exp" hidden>
+      <div class="head reveal">
+        <h2 class="h2">Почему можно доверять</h2>
+        <p class="sub">Всё, что обещаем, закреплено: в договоре, в личном кабинете и в первой партии.</p>
+      </div>
+      <div class="tgrid">
+        <div class="tcard reveal" style="--d:0s">
+          <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+          <h3>Один склад для WB и Ozon</h3>
+          <p>Отгружаем заказы на разные маркетплейсы из единого стока, не замораживая товар на площадках.</p>
+        </div>
+        <div class="tcard reveal" style="--d:.08s">
+          <div class="ibox"><svg class="ani-beat" viewBox="0 0 24 24"><path d="M4 20V13M10 20V6M16 20v-9M22 20H2"/></svg></div>
+          <h3>Остатки в личном кабинете</h3>
+          <p>Личный кабинет WMS «Целиком»: видно, сколько товара сейчас на складе.</p>
+        </div>
+        <div class="tcard reveal" style="--d:.16s">
+          <div class="ibox"><svg class="ani-sway" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg></div>
+          <h3>Условия в договоре</h3>
+          <p>Сроки обработки и ответственность за потерю и порчу товара фиксируем письменно до начала работы.</p>
+        </div>
+        <div class="tcard reveal" style="--d:.24s">
+          <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+          <h3>Работаем 7 дней в неделю</h3>
+          <p>Отвечаем в течение 10 минут на звонок, сообщение в Telegram или WhatsApp.</p>
+        </div>
+      </div>
+      <div class="wh reveal">
+        <img src="sklad.jpg" alt="Склад 4F в Домодедово" loading="lazy">
+        <div>
+          <h3>Собственный склад в Домодедово</h3>
+          <p>Адрес склада направим при согласовании поставки.</p>
+          <ul>
+            <li>Партии от 100 единиц</li>
+            <li>Приёмка за 24 часа с момента поступления товара на склад</li>
+            <li>Учёт в WMS «Целиком»</li>
+            <li>Отгрузка на Wildberries и Ozon с одного склада</li>
+          </ul>
+        </div>
+      </div>
+      <div class="swbar">
+        <button type="button" class="btn btn-ghost swbtn" data-aud="new">Я новичок, покажите шаги →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <section class="banner" aria-label="Единый склад">
   <div class="wrap">
     <p><b>Единый склад:</b> используйте один склад для интернет-магазина и маркетплейсов. Видите остатки в одном месте и не замораживаете товар на складах площадок.</p>
   </div>
 </section>
 
+<!-- Общий блок: боли -->
 <section class="sec" id="problems">
   <div class="wrap">
     <div class="head reveal">
@@ -425,103 +541,6 @@ body.sticky-on .totop{bottom:96px}
     </div>
   </div>
 </section>
-
-<div class="flow" id="flow">
-
-<section class="sec sec-alt" id="start">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2 class="h2">Проведём за руку</h2>
-      <p class="sub">Четыре шага от звонка до первой отгрузки. На каждом шаге вы знаете, что будет дальше.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal" style="--d:0s">
-        <span class="num">01</span>
-        <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
-        <h3>Звонок или сообщение</h3>
-        <p>Расскажете, что продаёте и на каких маркетплейсах. Ответим в течение 10 минут.</p>
-      </div>
-      <div class="step reveal" style="--d:.08s">
-        <span class="num">02</span>
-        <div class="ibox"><svg class="ani-sway" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div>
-        <h3>Разбор товара и расчёт</h3>
-        <p>Смотрим габариты и категорию, подбираем схему FBS или FBO. Стоимость считаем в калькуляторе.</p>
-      </div>
-      <div class="step reveal" style="--d:.16s">
-        <span class="num">03</span>
-        <div class="ibox"><svg class="ani-beat" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg></div>
-        <h3>Первая партия</h3>
-        <p>Привозите товар (партии от 100 единиц). Проверяем приёмку и работу с остатками, вы видите результат.</p>
-      </div>
-      <div class="step reveal" style="--d:.24s">
-        <span class="num">04</span>
-        <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
-        <h3>Первая отгрузка</h3>
-        <p>Собираем и отправляем заказы на маркетплейс. Дальше работаем по согласованному графику.</p>
-      </div>
-    </div>
-    <div class="checklist reveal">
-      <div>
-        <h3>Что подготовить к звонку</h3>
-        <p>Этого достаточно, чтобы мы сразу назвали стоимость и сроки.</p>
-      </div>
-      <ul>
-        <li>Список товаров: артикулы или названия</li>
-        <li>Габариты и вес упаковки одной единицы</li>
-        <li>Категории товара</li>
-        <li>Схема: FBS (заказы со склада) или FBO (поставка на склад маркетплейса)</li>
-        <li>Желаемые сроки первой отгрузки</li>
-      </ul>
-      <a class="btn btn-primary" href="tel:+79776946400">Позвонить и обсудить</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="trust">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2 class="h2">Почему можно доверять</h2>
-      <p class="sub">Всё, что обещаем, закреплено: в договоре, в личном кабинете и в первой партии.</p>
-    </div>
-    <div class="tgrid">
-      <div class="tcard reveal" style="--d:0s">
-        <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
-        <h3>Один склад для WB и Ozon</h3>
-        <p>Отгружаем заказы на разные маркетплейсы из единого стока, не замораживая товар на площадках.</p>
-      </div>
-      <div class="tcard reveal" style="--d:.08s">
-        <div class="ibox"><svg class="ani-beat" viewBox="0 0 24 24"><path d="M4 20V13M10 20V6M16 20v-9M22 20H2"/></svg></div>
-        <h3>Остатки в личном кабинете</h3>
-        <p>Личный кабинет WMS «Целиком»: видно, сколько товара сейчас на складе.</p>
-      </div>
-      <div class="tcard reveal" style="--d:.16s">
-        <div class="ibox"><svg class="ani-sway" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg></div>
-        <h3>Условия в договоре</h3>
-        <p>Сроки обработки и ответственность за потерю и порчу товара фиксируем письменно до начала работы.</p>
-      </div>
-      <div class="tcard reveal" style="--d:.24s">
-        <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
-        <h3>Работаем 7 дней в неделю</h3>
-        <p>Отвечаем в течение 10 минут на звонок, сообщение в Telegram или WhatsApp.</p>
-      </div>
-    </div>
-    <div class="wh reveal">
-      <img src="sklad.jpg" alt="Склад 4F в Домодедово" loading="lazy">
-      <div>
-        <h3>Собственный склад в Домодедово</h3>
-        <p>Адрес склада направим при согласовании поставки.</p>
-        <ul>
-          <li>Партии от 100 единиц</li>
-          <li>Приёмка за 24 часа с момента поступления товара на склад</li>
-          <li>Учёт в WMS «Целиком»</li>
-          <li>Отгрузка на Wildberries и Ozon с одного склада</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-</div>
 
 <section class="sec sec-alt" id="volume">
   <div class="wrap">
@@ -588,7 +607,7 @@ body.sticky-on .totop{bottom:96px}
     <div class="faq reveal">
       <details>
         <summary>Я новичок. С чего начать?</summary>
-        <p>Позвоните или напишите в Telegram или WhatsApp. Ответим в течение 10 минут, разберём ваш товар и подскажем, подходит ли FBS или FBO. Что подготовить к звонку, написано выше.</p>
+        <p>Позвоните или напишите в Telegram или WhatsApp. Ответим в течение 10 минут, разберём ваш товар и подскажем, подходит ли FBS или FBO. Что подготовить к звонку, написано в разделе «Проведём за руку».</p>
       </details>
       <details>
         <summary>Меня уже подводил другой ФФ. Почему вам можно верить?</summary>
@@ -632,7 +651,8 @@ body.sticky-on .totop{bottom:96px}
   <div class="wrap fgrid">
     <div>
       <h4>4F FULFILLMENT</h4>
-      <p>Склад в Домодедово. Адрес направим при согласовании поставки.</p>
+      <p>Фулфилмент в Домодедово для Wildberries и Ozon.</p>
+      <p class="addr"><b>Адрес склада:</b> Домодедово, территория 46Н-01540, 4/1</p>
     </div>
     <div>
       <h4>Разделы</h4>
@@ -663,9 +683,11 @@ body.sticky-on .totop{bottom:96px}
   </div>
 </footer>
 
-<div class="mbar" aria-label="Быстрая связь">
+<!-- Закреплённая панель связи: видна на любом экране и при прокрутке -->
+<div class="fixbar" role="region" aria-label="Быстрая связь">
   <a class="btn btn-primary" href="tel:+79776946400">Позвонить</a>
   <a class="btn btn-ghost" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Telegram</a>
+  <a class="btn btn-ghost" href="https://wa.me/79776946400" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
 <div class="sticky" id="sticky">
@@ -686,7 +708,7 @@ body.sticky-on .totop{bottom:96px}
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
-var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var $$=function(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s))};
 var TG='https://t.me/F1rstFamilyFulFillment', WA='https://wa.me/79776946400';
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -712,7 +734,7 @@ function openTg(text){
 }
 function openWa(text){window.open(WA+(text?'?text='+encodeURIComponent(text):''),'_blank','noopener')}
 
-/* Появление блоков */
+/* Появление блоков при прокрутке */
 var revealEls=$$('.reveal');
 if(reduce||!('IntersectionObserver' in window)){
   revealEls.forEach(function(el){el.classList.add('in')});
@@ -723,28 +745,34 @@ if(reduce||!('IntersectionObserver' in window)){
   revealEls.forEach(function(el){io.observe(el)});
 }
 
-/* Переключатель «Я новичок / Работал с другим ФФ»:
-   меняет панель под переключателем и иконки в блоке «Узнаёте себя?» */
-var AUD={
-  'new':{t:'Проведём за руку',d:'Поможем с нуля: подскажем схему FBS или FBO, посчитаем стоимость и проведём до первой отгрузки на Wildberries и Ozon.'},
-  'exp':{t:'Покажем, как мы закрываем риски',d:'Сроки, пересорт, остатки и ответственность за товар закреплены в договоре. Начните с первой партии и проверьте работу сами.'}
-};
-var apTitle=$('#apTitle'),apText=$('#apText'),apTxt=$('#apTxt');
-function setAud(a){
-  if(!AUD[a])return;
-  document.body.setAttribute('data-aud',a);
-  $$('.aud button').forEach(function(x){
-    x.setAttribute('aria-pressed',x.getAttribute('data-aud')===a?'true':'false');
+/* Выбор дорожки: кнопки в герое и внизу дорожек */
+var TRACKS={new:$('#track-new'),exp:$('#track-exp')};
+function replay(box){
+  $$('.reveal',box).forEach(function(el){
+    el.classList.remove('in');
+    void el.offsetWidth;
+    el.classList.add('in');
   });
-  apTitle.textContent=AUD[a].t;
-  apText.textContent=AUD[a].d;
-  apTxt.classList.remove('swap');
-  void apTxt.offsetWidth;
-  apTxt.classList.add('swap');
 }
-$$('.aud button').forEach(function(b){
-  b.addEventListener('click',function(){setAud(b.getAttribute('data-aud'))});
+function setAud(a,scroll){
+  if(!TRACKS[a])return;
+  document.body.setAttribute('data-aud',a);
+  $$('.tp').forEach(function(b){
+    b.setAttribute('aria-pressed',b.getAttribute('data-aud')===a?'true':'false');
+  });
+  ['new','exp'].forEach(function(k){TRACKS[k].hidden=(k!==a)});
+  replay(TRACKS[a]);
+  if(scroll){
+    TRACKS[a].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+}
+$$('.tp').forEach(function(b){
+  b.addEventListener('click',function(){setAud(b.getAttribute('data-aud'),true)});
 });
+$$('.swbtn').forEach(function(b){
+  b.addEventListener('click',function(){setAud(b.getAttribute('data-aud'),true)});
+});
+setAud('new',false);
 
 /* Переключатель FBS / FBO */
 var sw=$('#sw'),fboLink=$('.opt-fbo');
