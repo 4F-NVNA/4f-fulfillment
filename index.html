@@ -1,834 +1,926 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-aud="new">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Фулфилмент для Wildberries и Ozon | 4F Домодедово</title>
-<meta name="description" content="Фулфилмент 4F в Домодедово: приёмка за 24 часа с момента поступления товара на склад, сборка FBS и работа по схемам FBO и FBS.">
+<meta name="description" content="Фулфилмент 4F в Домодедово: FBS и FBO для Wildberries и Ozon. Остатки в личном кабинете, условия в договоре, ответ в течение 10 минут.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-:root{--acc:#ff7a1a;--acc2:#e8600a;--ink:#161b26;--mut:#5b6474;--bg:#f3f5f9;--line:#e2e6ee;--dark:#0f1522;--r:18px;--sh:0 14px 30px -18px rgba(15,21,34,.28)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
-body.has-sticky{padding-bottom:110px}
+:root{--o:#ff6a13;--o2:#e0530a;--o-soft:#fff1e8;--ink:#17171c;--mut:#5d6170;--alt:#f6f4f1;--line:#e7e4df}
+*{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-h1,h2,h3{line-height:1.2;margin:0 0 12px}
-h2{font-size:clamp(26px,3.4vw,38px)}
-p{margin:0 0 12px}
-a{color:inherit}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid rgba(255,122,26,.55);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font-family:Manrope,system-ui,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+img{max-width:100%;display:block}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.sec{padding:72px 0}
-.sec-alt{padding:72px 0;background:#fff}
-.sec-head{text-align:center;margin-bottom:38px}
-.sec-head p{color:var(--mut);max-width:640px;margin:0 auto}
-.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* Кнопки */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;border:1px solid transparent;font-family:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s,color .2s;white-space:nowrap}
+.sec{padding:80px 0}
+.sec-alt{background:var(--alt)}
+.h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.sub{color:var(--mut);margin-top:10px;max-width:640px}
+.head{max-width:720px;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;border:2px solid transparent;cursor:pointer;font-size:15px;transition:transform .2s,background .2s,box-shadow .2s,color .2s,border-color .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn-acc{background:var(--acc);color:#fff;box-shadow:0 10px 24px -12px var(--acc)}
-.btn-acc:hover{background:var(--acc2)}
-.btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn-line:hover{border-color:var(--acc);color:var(--acc2)}
-.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
-.btn-ghost:hover{background:rgba(255,255,255,.16)}
-.btn-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
-.btn-dark:hover{border-color:var(--acc)}
-.x-btn{width:42px;height:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;transition:transform .3s,border-color .2s,color .2s;color:var(--ink);font-family:inherit}
-.x-btn:hover{border-color:var(--acc);color:var(--acc2);transform:rotate(90deg)}
+.btn-primary{background:var(--o);color:#fff;box-shadow:0 10px 24px -10px rgba(255,106,19,.7)}
+.btn-primary:hover{background:var(--o2)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--o);color:var(--o2)}
+.link-btn{background:none;border:0;color:#ffb384;font-weight:700;font-size:15px;cursor:pointer;padding:14px 4px}
+.link-btn:hover{text-decoration:underline}
+
+/* Анимации иконок */
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes sway{50%{transform:rotate(-7deg)}}
+@keyframes beat{50%{transform:scale(1.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scan{50%{transform:translateY(5px)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,106,19,.6)}70%{box-shadow:0 0 0 10px rgba(255,106,19,0)}100%{box-shadow:0 0 0 0 rgba(255,106,19,0)}}
+.ani-bob{animation:bob 2.4s ease-in-out infinite}
+.ani-sway{animation:sway 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.ani-beat{animation:beat 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ani-spin{animation:spin 6s linear infinite;transform-origin:12px 12px}
+.ani-scan{animation:scan 1.8s ease-in-out infinite}
+
+/* Появление блоков при прокрутке (без JS контент виден) */
+.js .reveal{opacity:0}
+.js .reveal.in{opacity:1;animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
 
 /* Шапка */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(15,21,34,.95);backdrop-filter:blur(8px);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.2)}
-.header-in{display:flex;align-items:center;gap:14px;height:64px}
-.logo{font-weight:800;text-decoration:none;font-size:18px;letter-spacing:.4px;white-space:nowrap}
-.logo span{color:var(--acc)}
-.menu{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-end}
-.menu::-webkit-scrollbar{display:none}
-.menu a{color:#d9e0ec;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap;transition:background .2s,color .2s}
-.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
-.ct-wrap{display:flex;gap:6px;flex:0 0 auto}
-.ct{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.08);transition:background .2s,transform .2s;font-size:14px;white-space:nowrap}
-.ct:hover{background:var(--acc);transform:translateY(-2px)}
-.ct svg{width:18px;height:18px;flex:0 0 18px}
+.site-header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;padding:12px 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:.02em;white-space:nowrap}
+.logo span{color:var(--o);font-weight:600;font-size:12px;letter-spacing:.2em;margin-left:4px}
+.nav{display:flex;gap:22px;font-size:14px;font-weight:600;white-space:nowrap}
+.nav a{opacity:.85;transition:color .2s,opacity .2s}
+.nav a:hover{color:var(--o);opacity:1}
+.hcontacts{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hcontacts .ph{font-weight:700;font-size:15px;margin-right:6px}
+.hcontacts .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .2s,transform .2s}
+.hcontacts .ic:hover{background:var(--o);transform:translateY(-2px)}
+.hcontacts .ic svg{width:18px;height:18px}
+.hcontacts .ic-tel{display:none}
+@media (max-width:1279px){
+  .nav{order:3;width:100%;justify-content:flex-start;gap:24px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+}
 
 /* Герой */
-.hero{position:relative;color:#fff;padding:64px 0 80px;background:linear-gradient(120deg,rgba(15,21,34,.95),rgba(15,21,34,.74)),url('sklad.png') center/cover no-repeat;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-120px;bottom:-200px;width:520px;height:520px;background:radial-gradient(circle,rgba(255,122,26,.28),transparent 70%);pointer-events:none}
-.eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,122,26,.15);color:#ffb27a;font-size:13px;font-weight:600;margin-bottom:16px}
-.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800;max-width:780px}
-.hero h1 span{color:var(--acc)}
-.hero-description{font-size:18px;color:#c9d1df;max-width:660px;margin:0 0 20px}
-.hero-list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
-.hero-list li{display:flex;align-items:center;gap:10px;font-weight:600}
-.hero-list li::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px}
-.promo{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:12px;font-size:14px;margin-bottom:26px}
-.scheme-label{font-size:13px;color:#aab4c6;display:block;margin-bottom:8px}
-.scheme-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,380px);background:rgba(255,255,255,.08);border-radius:14px;padding:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.scheme-switch a{position:relative;z-index:1;text-align:center;padding:12px 10px;text-decoration:none;font-weight:700;color:#dfe6f2;border-radius:10px;transition:color .3s}
-.scheme-switch a:hover{color:#fff}
-.scheme-thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 2);border-radius:10px;background:linear-gradient(135deg,var(--acc),#ff9a3d);box-shadow:0 8px 20px -6px var(--acc);animation:thumbDemo 5s ease-in-out infinite;transition:transform .45s cubic-bezier(.6,.1,.2,1)}
-.scheme-switch:hover .scheme-thumb{animation:none}
-.scheme-switch .opt-fbo:hover ~ .scheme-thumb{transform:translateX(100%)}
-.scheme-switch .opt-fbs:hover ~ .scheme-thumb{transform:translateX(0)}
-@keyframes thumbDemo{0%,15%{transform:translateX(0)}35%,65%{transform:translateX(100%)}85%,100%{transform:translateX(0)}}
-.scheme-hint{font-size:13px;color:#aab4c6;margin:10px 0 0;max-width:420px}
-.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-note{font-size:13px;color:#aab4c6;margin-top:22px;max-width:620px}
+.hero{position:relative;color:#fff;padding:64px 0 72px;background:var(--ink) url('sklad.png') center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,20,.94) 0%,rgba(15,15,20,.8) 55%,rgba(15,15,20,.55) 100%)}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb384;background:rgba(255,106,19,.14);padding:6px 12px;border-radius:99px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o);animation:pulse 1.8s infinite}
+.hero h1{font-size:clamp(30px,4.6vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.025em;margin:18px 0 16px;max-width:780px}
+.hero h1 span{color:var(--o)}
+.hero-desc{font-size:18px;color:#d8d8de;max-width:620px;min-height:3em}
+.lbl{font-size:13px;color:#c9c9d0;margin-bottom:8px;font-weight:600}
+.aud-wrap{margin-top:26px}
+.aud{display:inline-flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:5px}
+.aud button{border:0;background:transparent;color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;cursor:pointer;transition:background .25s,color .25s}
+.aud button:hover{background:rgba(255,255,255,.1)}
+.aud button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.scheme{margin-top:22px}
+.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px;width:min(100%,440px)}
+.scheme-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--o);border-radius:12px;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 8px 20px -8px rgba(255,106,19,.9)}
+.sw.fbo .scheme-thumb{transform:translateX(calc(100% + 5px))}
+.opt{position:relative;z-index:1;padding:12px 14px;text-align:center;color:#fff;border-radius:12px}
+.opt b{display:block;font-size:17px}
+.opt small{font-size:12px;opacity:.85}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.hero-note{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;color:#d8d8de}
+.hero-note .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84}
+.plate{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:10px}
+.plate svg{width:18px;height:18px;color:#ffb384}
 
-/* Преимущества и карточки */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#fff;border-radius:var(--r);padding:26px 22px;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s,border-color .3s;border:1px solid transparent}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -16px rgba(255,122,26,.35);border-color:rgba(255,122,26,.25)}
-.card h3{font-size:18px}
-.card p{margin:0;color:var(--mut);font-size:15px}
-.ic{width:64px;height:64px;border-radius:18px;background:#fff3ea;display:grid;place-items:center;margin-bottom:16px;transition:transform .35s}
-.card:hover .ic{transform:rotate(-6deg) scale(1.08)}
-.ic svg{width:36px;height:36px;color:var(--acc);overflow:visible}
-.card:hover .ic svg{animation:wig .6s ease}
-@keyframes wig{30%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
-.a-up{animation:aUp 1.6s ease-in-out infinite alternate}
-.a-dn{animation:aDn 1.6s ease-in-out infinite alternate}
-@keyframes aUp{to{transform:translateY(-4px)}}
-@keyframes aDn{to{transform:translateY(4px)}}
-.hand{transform-origin:24px 24px;animation:spin 8s linear infinite}
-.rot{transform-origin:24px 24px;animation:spin 3s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.flow{stroke-dasharray:4 5;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-18}}
-.dot{transform-box:fill-box;transform-origin:center;animation:pulse2 1.6s ease-in-out infinite}
-.dot.d2{animation-delay:.5s}
-.dot.d3{animation-delay:1s}
-@keyframes pulse2{50%{transform:scale(1.25)}}
-.banner{margin-top:28px;background:linear-gradient(120deg,#171e2e,#262f45);color:#fff;border-radius:var(--r);padding:26px 30px;position:relative;overflow:hidden;font-size:17px;font-weight:600}
-.banner::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shine 4s infinite}
-@keyframes shine{to{left:130%}}
-.banner span{color:var(--acc)}
+/* Полоса «Единый склад» */
+.banner{background:var(--o);color:#fff;padding:18px 0}
+.banner p{font-size:16px}
+.banner b{font-weight:800}
 
-/* Проблемы */
-.pain{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
-.pain h3{font-size:17px;color:var(--mut);font-weight:600}
-.pain p{margin:0;font-weight:600;font-size:16px}
-.tick{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;margin-right:8px;vertical-align:middle}
+/* Узнаёте себя */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;outline:none;transition:box-shadow .3s,border-color .3s,transform .3s}
+.pcard:hover,.pcard:focus-visible{box-shadow:0 18px 40px -22px rgba(23,23,28,.35);border-color:#ffd2b5;transform:translateY(-4px)}
+.pcard.open{border-color:var(--o)}
+.ibox{width:52px;height:52px;border-radius:14px;background:var(--o-soft);color:var(--o2);display:grid;place-items:center;transition:transform .3s}
+.ibox svg{width:26px;height:26px}
+.pcard:hover .ibox{transform:scale(1.06)}
+.pcard h3{font-size:17px;margin:16px 0 8px;line-height:1.3}
+.pain{color:var(--mut);font-size:15px}
+.sol{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.sol>div{overflow:hidden}
+.pcard.open .sol{grid-template-rows:1fr}
+.sol p{padding-top:12px;margin-top:12px;border-top:1px dashed var(--line);font-size:15px}
+.more{display:inline-flex;align-items:center;margin-top:12px;color:var(--o2);font-weight:700;font-size:14px}
+.more i{font-style:normal;font-size:18px;margin-left:6px;transition:transform .3s;display:inline-block}
+.pcard.open .more i{transform:rotate(45deg)}
 
-/* Шаги */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.step{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
-.num{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:14px;animation:pulse 2.4s infinite}
-.step:nth-child(2) .num{animation-delay:.6s}
-.step:nth-child(3) .num{animation-delay:1.2s}
-.step:nth-child(4) .num{animation-delay:1.8s}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,26,.5)}70%{box-shadow:0 0 0 14px rgba(255,122,26,0)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}}
-.step h3{font-size:17px}
-.step p{margin:0;color:var(--mut);font-size:15px}
+/* Проведём за руку */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(23,23,28,.35)}
+.step .num{position:absolute;top:18px;right:20px;font-size:14px;font-weight:800;color:#c9c5bf}
+.step h3{font-size:17px;margin:16px 0 8px;line-height:1.3}
+.step p{color:var(--mut);font-size:15px}
+.step .ibox{margin-bottom:0}
+.checklist{margin-top:36px;display:grid;grid-template-columns:1fr 1.2fr auto;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.checklist h3{font-size:20px;margin-bottom:6px}
+.checklist p{color:var(--mut);font-size:15px}
+.checklist ul{list-style:none;display:grid;gap:10px}
+.checklist li{position:relative;padding-left:26px;font-size:15px}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--o);font-weight:800}
 
-/* Услуги и склад */
-.wh{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
-.wh img{border-radius:var(--r);box-shadow:var(--sh);transition:transform .6s;width:100%}
-.wh:hover img{transform:scale(1.03)}
-.wh ul{list-style:none;padding:0;margin:14px 0 0}
-.wh li{padding:8px 0 8px 30px;position:relative}
-.wh li::before{content:"";position:absolute;left:0;top:15px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,122,26,.18)}
+/* Доверие */
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .3s,box-shadow .3s}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(23,23,28,.35)}
+.tcard h3{font-size:17px;margin:16px 0 8px;line-height:1.3}
+.tcard p{color:var(--mut);font-size:15px}
+.wh{display:grid;grid-template-columns:1.1fr 1fr;margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;align-items:stretch}
+.wh img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.wh div{padding:28px}
+.wh h3{font-size:20px;margin-bottom:8px}
+.wh p{color:var(--mut)}
+.wh ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.wh li{position:relative;padding-left:26px;font-size:15px}
+.wh li::before{content:"✓";position:absolute;left:0;color:var(--o);font-weight:800}
 
 /* Калькулятор объёма */
-.vol-box{max-width:840px;margin:0 auto;background:var(--bg);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
-.vol-form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.vol-form label{font-size:13px;color:var(--mut);display:grid;gap:6px;font-weight:600}
-.vol-form input{padding:13px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:18px;text-align:center;background:#fff;color:var(--ink)}
-.vol-form input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
-.vol-hint{color:var(--mut);text-align:center;margin:0;padding:12px}
-.vol-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.vo{background:#fff;border-radius:12px;padding:14px;border:1px solid var(--line)}
-.vo span{display:block;font-size:12px;color:var(--mut)}
-.vo b{font-size:17px}
-.vo-acc{background:#fff3ea;border-color:rgba(255,122,26,.4)}
-.vo-acc b{color:var(--acc2)}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.vol-ex{font-size:13px;color:var(--mut);margin:14px 0 0;text-align:center}
+.vol-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px;align-items:start}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.vcard h3{font-size:17px;margin-bottom:12px}
+.vfields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vfields label{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.vfields input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.vfields input:focus{outline:2px solid var(--o);border-color:transparent}
+.vbtns{display:grid;gap:10px;margin-top:16px}
+.vbtns .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.vres{margin-top:18px;font-size:15px;display:grid;gap:6px}
+.vres .vf{color:var(--mut)}
+.vres .vl{font-size:30px;font-weight:800;color:var(--o2)}
+.vhint{color:var(--mut)}
+.example{margin-top:14px;font-size:14px;color:var(--mut)}
 
 /* Калькулятор стоимости */
-.calc-sec{padding:56px 0;background:#fff;border-top:1px solid var(--line)}
-.calc-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:24px}
-.calc-head h2{margin-bottom:4px}
-.calc-head p{margin:0;color:var(--mut)}
-.calc-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
-.grp{background:var(--bg);border-radius:var(--r);padding:20px;margin-bottom:16px}
-.grp h3{font-size:17px;margin-bottom:4px}
-.gnote{font-size:13px;color:var(--mut);margin:0 0 6px}
-.crow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}
-.cinfo{min-width:0}
-.cinfo b{font-weight:600;font-size:15px}
-.cinfo small{color:var(--mut);margin-left:6px}
-.cnote{display:block;color:var(--mut);font-size:12px;font-style:normal}
-.chint{display:block;color:#c2410c;font-size:12px;min-height:0}
-.cctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:flex-end}
-.cf{display:grid;gap:3px;font-size:12px;color:var(--mut)}
-.cf input{width:96px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;text-align:center}
-.cf input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
-.opt{display:flex;align-items:center;gap:6px;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
-.opt:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122,26,.15)}
-.opt input{accent-color:var(--acc)}
-.csum{font-weight:700;min-width:90px;text-align:right}
-.crow.is-on .csum{color:var(--acc2)}
-.calc-total{position:sticky;top:84px;background:var(--dark);color:#fff;border-radius:var(--r);padding:22px}
-.tot-label{color:#aab4c6;font-size:14px}
-.tot-sum{font-size:38px;font-weight:800;color:var(--acc);margin:2px 0 12px}
-.calc-total details{margin-bottom:6px}
-.calc-total summary{cursor:pointer;color:#ffb27a;margin-bottom:8px}
-.lines{padding-left:18px;color:#cfd6e4;font-size:14px;margin:0}
-.lines li{margin-bottom:4px}
-.calc-actions{display:grid;gap:8px;margin:14px 0}
-.calc-actions .btn{width:100%}
-.calc-note{font-size:12px;color:#aab4c6;margin:0 0 12px}
+.calc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.calc-x{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;flex-shrink:0;transition:border-color .2s,color .2s}
+.calc-x:hover{border-color:var(--o);color:var(--o2)}
+.calc-wrap{display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:32px;align-items:start}
+.grp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.grp h3{font-size:16px}
+.gnote{font-size:13px;color:var(--mut);margin-top:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #f0eee9}
+.rn{font-size:15px}
+.rp{font-size:13px;color:var(--mut)}
+.inps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.inp{width:84px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:15px;text-align:right}
+.inp:focus{outline:2px solid var(--o);border-color:transparent}
+.il{font-size:12px;color:var(--mut);margin-right:6px}
+.chk{width:20px;height:20px;accent-color:var(--o)}
+.calc-total{position:sticky;top:110px;background:var(--ink);color:#fff;border-radius:18px;padding:22px}
+.calc-total .tt{font-size:14px;opacity:.8}
+.calc-total .sum{font-size:34px;font-weight:800;margin:6px 0 10px}
+.calc-total details{margin-top:6px;font-size:14px}
+.calc-total summary{cursor:pointer;color:#ffb384;font-weight:700}
+.lines{list-style:none;margin-top:10px;display:grid;gap:8px}
+.lines li{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:6px}
+.lines small{opacity:.7}
+.lines .empty{opacity:.7}
+.calc-total .btn{width:100%;margin-top:10px}
+.calc-total .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.calc-total .btn-ghost:hover{border-color:var(--o);color:#ffb384}
+.calc-note{font-size:12px;opacity:.7;margin-top:12px}
 
-/* Нижняя панель итога */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--dark);color:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.25);padding:12px 0;animation:slideUp .35s ease}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
-.st-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.st-in small{display:block;color:#aab4c6;font-size:12px}
-.st-in b{font-size:24px;color:var(--acc)}
-.st-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.st-btns .btn{padding:10px 14px;font-size:14px}
-.sticky .x-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
-
-/* Прочее */
-.faq details{background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:10px;box-shadow:var(--sh)}
-.faq summary{cursor:pointer;font-weight:600;list-style:none}
+/* FAQ */
+.faq{max-width:860px;margin:36px auto 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 20px}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";float:right;color:var(--acc);font-size:20px;line-height:1;transition:transform .3s}
+.faq summary::after{content:"+";color:var(--o);font-size:24px;line-height:1;transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:10px 0 0;color:var(--mut)}
-.consult{background:var(--dark);color:#fff;border-radius:var(--r);padding:40px 24px;text-align:center}
-.consult p{color:#c9d1df;max-width:560px;margin:0 auto 20px}
-.consult .btns{justify-content:center}
-.foot{background:#0b1019;color:#aab4c6;padding:40px 0;font-size:14px}
-.foot a{color:#fff;text-decoration:none}
-.foot a:hover{color:var(--acc)}
-.foot-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.foot-in p{margin:0 0 6px}
+.faq details p{padding-bottom:18px;color:var(--mut)}
 
-/* Стрелка наверх */
-.to-top{position:fixed;right:16px;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 10px 24px -8px rgba(255,122,26,.7);display:grid;place-items:center;z-index:55;opacity:0;visibility:hidden;transform:translate(20px,-50%);transition:opacity .3s,transform .3s,visibility .3s,background .2s}
-.to-top:hover{background:var(--acc2)}
-.to-top.show{opacity:1;visibility:visible;transform:translate(0,-50%)}
-.to-top svg{width:22px;height:22px;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-4px)}}
+/* Финальный призыв */
+.final{background:var(--ink);color:#fff;text-align:center}
+.final .sub{color:#cfcfd6;margin-left:auto;margin-right:auto}
+.bigph{display:inline-block;font-size:clamp(26px,4vw,36px);font-weight:800;color:#fff;margin:18px 0 24px;letter-spacing:-.01em}
+.final .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.final .btn-ghost:hover{border-color:var(--o);color:#ffb384}
+.final .link-btn{display:block;margin:18px auto 0}
 
-/* Уведомления */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:transform .35s,opacity .35s;z-index:70;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.toast.show{transform:translate(-50%,0);opacity:1}
-body.has-sticky .toast{bottom:110px}
+/* Подвал */
+footer{background:#0f0f13;color:#c9c9d0;padding:48px 0 32px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:15px;margin-bottom:10px}
+footer a:hover{color:#ffb384}
+footer .flist{display:grid;gap:6px}
+footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;opacity:.7}
 
-/* Появление при прокрутке */
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.is-visible{opacity:1;transform:none}
+/* Липкие элементы */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--ink);color:#fff;transform:translateY(100%);transition:transform .35s ease;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky.show{transform:none}
+.sticky .st-btns{display:flex;gap:8px;align-items:center}
+.sticky .btn{padding:10px 14px;font-size:14px}
+.sticky .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.st-x{width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+.mbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 12px;gap:8px}
+.mbar .btn{flex:1;padding:12px 10px}
+.totop{position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:14px;background:var(--o);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -10px rgba(255,106,19,.8);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s;z-index:44}
+.totop:hover{background:var(--o2)}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:22px;height:22px;stroke-width:2.2}
+body.sticky-on .totop{bottom:96px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:60;font-size:14px;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:900px){.calc-grid,.wh{grid-template-columns:1fr}.calc-total{position:static}.grid3{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){
-  .label{display:none}
-  .header-in{gap:8px}
-  .logo{font-size:15px}
-  .menu a{font-size:13px;padding:7px 8px}
-  .ct{padding:9px}
-  .grid4,.grid3,.steps{grid-template-columns:1fr}
-  .foot-in{grid-template-columns:1fr}
-  .vol-form,.vol-out{grid-template-columns:1fr}
-  .crow{grid-template-columns:1fr auto}
-  .cinfo{grid-column:1;grid-row:1}
-  .csum{grid-column:2;grid-row:1}
-  .cctrl{grid-column:1/-1;grid-row:2;justify-content:flex-start}
-  .to-top{right:10px;width:44px;height:44px}
-  .banner{font-size:15px;padding:22px}
-  .hero{padding:44px 0 60px}
+/* Адаптив */
+@media (max-width:1100px){
+  .pgrid,.tgrid,.steps{grid-template-columns:repeat(2,1fr)}
+  .calc-wrap{grid-template-columns:1fr}
+  .calc-total{position:static}
+  .vol-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:760px){
+  .pgrid,.tgrid,.steps{grid-template-columns:1fr}
+  .checklist{grid-template-columns:1fr}
+  .wh{grid-template-columns:1fr}
+  .wh img{min-height:200px}
+}
+@media (max-width:640px){
+  .hcontacts .ph{display:none}
+  .hcontacts .ic-tel{display:grid}
+  .nav{display:none}
+  .hd{padding:12px 16px}
+  .sec{padding:56px 0}
+  .hero{padding:44px 0 56px}
+  .hero-desc{font-size:16px}
+  .cta-row .btn{width:100%}
+  .cta-row .link-btn{width:100%;text-align:center}
+  .vfields{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .fgrid{grid-template-columns:1fr}
+  .mbar{display:flex}
+  body{padding-bottom:72px}
+  body.sticky-on .mbar{display:none}
+  .totop{bottom:88px;right:14px}
+  .sticky{padding:10px 12px}
+  .sticky .st-btns .btn{padding:9px 10px;font-size:13px}
+  .inp{width:74px}
+}
 </style>
 </head>
-<body>
+<body data-aud="new">
 
-<header class="site-header">
-  <div class="wrap header-in">
+<header class="site-header" id="header">
+  <div class="hd">
     <a class="logo" href="index.html">4F <span>FULFILLMENT</span></a>
-    <nav class="menu" aria-label="Основное меню">
-      <a href="fbs.html">Фулфилмент FBS</a>
-      <a href="fbo.html">Фулфилмент FBO</a>
-      <a href="#calculator" id="menu-calc">Калькулятор</a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#calculator">Калькулятор</a>
       <a href="#volume">Объём единицы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <div class="ct-wrap">
-      <a class="ct" href="tel:+79776946400" aria-label="Позвонить: +7 (977) 694-64-00">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-        <span class="label">+7 (977) 694-64-00</span>
+    <div class="hcontacts">
+      <a class="ph" href="tel:+79776946400">+7 (977) 694-64-00</a>
+      <a class="ic ic-tel" href="tel:+79776946400" title="Позвонить: +7 (977) 694-64-00" aria-label="Позвонить">
+        <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
       </a>
-      <a class="ct" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener" aria-label="Telegram">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-        <span class="label">Telegram</span>
+      <a class="ic" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener" title="Написать в Telegram" aria-label="Telegram">
+        <svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>
       </a>
-      <a class="ct" href="https://wa.me/79776946400" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
-        <span class="label">WhatsApp</span>
+      <a class="ic" href="https://wa.me/79776946400" target="_blank" rel="noopener" title="Написать в WhatsApp" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 8.5 19z"/></svg>
       </a>
     </div>
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow">Склад в Домодедово</span>
-    <h1>Фулфилмент для <span>Wildberries и Ozon</span></h1>
-    <p class="hero-description">Работаем с продавцами из России и стран СНГ. Приёмка, маркировка, упаковка, хранение и подготовка к отгрузке по схемам FBO и FBS. Принимаем партии от 100 единиц.</p>
-    <ul class="hero-list">
-      <li>Работаем по FBO и FBS</li>
-      <li>API-интеграции с маркетплейсами</li>
-      <li>Постоплата</li>
-    </ul>
-    <p class="promo">Первая приёмка — бесплатно при поставке более 1 000 единиц товара.</p>
+    <span class="eyebrow">Фулфилмент в Домодедово</span>
+    <h1>Отгрузим заказы с <span>Wildberries и Ozon</span>, а остатки будете видеть сами</h1>
+    <p class="hero-desc" id="heroDesc">Поможем с нуля: подскажем схему FBS или FBO, посчитаем стоимость и проведём до первой отгрузки на Wildberries и Ozon.</p>
 
-    <div>
-      <span class="scheme-label" id="scheme-label">Выберите схему работы</span>
-      <nav class="scheme-switch" aria-labelledby="scheme-label">
-        <a class="opt-fbs" href="fbs.html">FBS</a>
-        <a class="opt-fbo" href="fbo.html">FBO</a>
+    <div class="aud-wrap">
+      <div class="lbl">Вы впервые или уже работали с другим ФФ?</div>
+      <div class="aud" role="group" aria-label="Ваш опыт">
+        <button type="button" data-aud="new" aria-pressed="true">Я новичок</button>
+        <button type="button" data-aud="exp" aria-pressed="false">Работал с другим ФФ</button>
+      </div>
+    </div>
+
+    <div class="scheme">
+      <div class="lbl">Схема работы</div>
+      <div class="sw" id="sw">
         <span class="scheme-thumb" aria-hidden="true"></span>
-      </nav>
-      <p class="scheme-hint">FBS — заказы собираем со склада в Домодедово. FBO — поставка товара на склад маркетплейса.</p>
-    </div>
-
-    <div class="hero-btns">
-      <button class="btn btn-acc" id="hero-calc" type="button" aria-controls="calculator" aria-expanded="false">Рассчитать стоимость</button>
-      <a class="btn btn-ghost" href="#volume">Объём одной единицы</a>
-    </div>
-    <p class="hero-note">Работаем в WMS «Целиком». Сроки обработки и ответственность за их нарушение фиксируем в договоре.</p>
-  </div>
-</section>
-
-<section class="sec" id="advantages">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Преимущества</h2>
-      <p>Один склад для интернет-магазина и маркетплейсов: меньше логистики и понятный учёт остатков.</p>
-    </div>
-    <div class="grid4 reveal">
-      <article class="card">
-        <div class="ic"><svg class="ico" viewBox="0 0 48 48"><path class="a-up" d="M17 38V10M10 17l7-7 7 7"/><path class="a-dn" d="M31 10v28M24 31l7 7 7-7"/></svg></div>
-        <h3>Отгрузка на разные маркетплейсы</h3>
-        <p>С одного склада отправляем заказы на разные площадки из единого стока.</p>
-      </article>
-      <article class="card">
-        <div class="ic"><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path class="hand" d="M24 24V13"/><path d="M24 24l7 5"/></svg></div>
-        <h3>Приёмка за 24 часа</h3>
-        <p>С момента поступления товара на склад.</p>
-      </article>
-      <article class="card">
-        <div class="ic"><svg class="ico" viewBox="0 0 48 48"><circle class="dot" cx="12" cy="24" r="5"/><circle class="dot d2" cx="36" cy="12" r="5"/><circle class="dot d3" cx="36" cy="36" r="5"/><path class="flow" d="M17 22L31 14M17 26L31 34"/></svg></div>
-        <h3>Автоматическая передача данных</h3>
-        <p>Информация по заказам передаётся через API-интеграции с маркетплейсами.</p>
-      </article>
-      <article class="card">
-        <div class="ic"><svg class="ico" viewBox="0 0 48 48"><g class="rot"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M38 8v8h-8"/></g></svg></div>
-        <h3>Возвраты и требования площадок</h3>
-        <p>Принимаем и обрабатываем возвраты, соблюдаем требования и тайминги маркетплейсов.</p>
-      </article>
-    </div>
-    <div class="banner reveal">
-      <span>Единый склад:</span>&nbsp;используйте один склад для интернет-магазина и маркетплейсов. Вы видите остатки в одном месте и не замораживаете товар на складах площадок.
-    </div>
-  </div>
-</section>
-
-<section class="sec-alt" id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Услуги фулфилмента</h2>
-      <p>Полный цикл работы с товаром: от приёмки до отгрузки на маркетплейс.</p>
-    </div>
-    <div class="grid3 reveal">
-      <article class="card">
-        <div class="ic"><svg class="ico" viewBox="0 0 48 48"><path d="M8 16l16-8 16 8v16l-16 8-16-8z"/><path d="M8 16l16 8 16-8M24 24v16"/></svg></div>
-        <h3>Приёмка и проверка</h3>
-        <p>Пересчёт, сортировка и визуальная проверка. Брак фиксируем отдельно.</p>
-      </article>
-      <article class="card">
-        <div class="ic"><svg class="ico" viewBox="0 0 48 48"><path d="M6 6h16l20 20-16 16L6 22z"/><circle cx="14" cy="14" r="2.5"/></svg></div>
-        <h3>Маркировка и стикерование</h3>
-        <p>Этикетки 58×40 и 75×120 мм, совмещённые этикетки, код «Честный знак» — по согласованию.</p>
-      </article>
-      <article class="card">
-        <div class="ic"><svg class="ico" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="4"/><path d="M10 22h28M22 10v28"/></svg></div>
-        <h3>Комплектация и упаковка</h3>
-        <p>Вкладыши, пакеты, БОПП, ZIP, пузырчатая плёнка и сборка комплектов.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Что мешает продажам — и как мы помогаем</h2>
-    </div>
-    <div class="grid3 reveal">
-      <div class="pain"><h3>Не хватает места на складе</h3><p><span class="tick">✓</span>Склад в Домодедово, партии от 100 единиц</p></div>
-      <div class="pain"><h3>Пересорт и ошибки при сборке</h3><p><span class="tick">✓</span>Контроль через WMS «Целиком» и сканирование штрихкодов</p></div>
-      <div class="pain"><h3>Долгая приёмка</h3><p><span class="tick">✓</span>Приёмка за 24 часа с момента поступления товара на склад</p></div>
-      <div class="pain"><h3>Сложная маркировка</h3><p><span class="tick">✓</span>Стикерование и «Честный знак» — по согласованию</p></div>
-      <div class="pain"><h3>Нет времени на упаковку</h3><p><span class="tick">✓</span>Упаковываем в пакеты, БОПП, ZIP и короба</p></div>
-      <div class="pain"><h3>Непонятная стоимость</h3><p><span class="tick">✓</span>Калькулятор на сайте: видна каждая услуга</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec-alt" id="how">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Как мы работаем</h2>
-    </div>
-    <div class="steps reveal">
-      <div class="step"><div class="num">1</div><h3>Заявка и расчёт</h3><p>Оставляете заявку или считаете стоимость на сайте.</p></div>
-      <div class="step"><div class="num">2</div><h3>Поставка</h3><p>Привозите товар по согласованному графику.</p></div>
-      <div class="step"><div class="num">3</div><h3>Приёмка и хранение</h3><p>Принимаем, проверяем и размещаем товар. Приёмка за 24 часа.</p></div>
-      <div class="step"><div class="num">4</div><h3>Отгрузка</h3><p>Собираем и отправляем заказы на маркетплейсы.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="volume">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Калькулятор объёма одной единицы</h2>
-      <p>Введите габариты товара с упаковкой в миллиметрах. Покажем объём в литрах и цену сборки FBS.</p>
-    </div>
-    <div class="vol-box reveal">
-      <form id="vol-form" class="vol-form" novalidate>
-        <label>Длина, мм<input id="vol-l" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="200"></label>
-        <label>Ширина, мм<input id="vol-w" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="150"></label>
-        <label>Высота, мм<input id="vol-h" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="100"></label>
-      </form>
-      <div id="vol-res" aria-live="polite">
-        <p class="vol-hint">Введите габариты — результат появится здесь.</p>
+        <a class="opt opt-fbs" href="fbs.html"><b>FBS</b><small>Собираем заказы со склада</small></a>
+        <a class="opt opt-fbo" href="fbo.html"><b>FBO</b><small>Поставка на склад маркетплейса</small></a>
       </div>
-      <p class="vol-ex">Пример: 200 × 150 × 100 мм = 3 000 000 мм³ = 3 л, сборка 55 ₽ за единицу. 1 л = 1 000 000 мм³.</p>
     </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tel:+79776946400">Позвонить</a>
+      <a class="btn btn-ghost" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Написать в Telegram</a>
+      <button type="button" class="link-btn" data-open-calc>Рассчитать стоимость →</button>
+    </div>
+
+    <p class="hero-note"><span class="dot"></span>Ответим в течение 10 минут, работаем 7 дней в неделю</p>
+
+    <p class="plate">
+      <svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>
+      Первая приёмка — бесплатно при поставке более 1 000 единиц товара.
+    </p>
   </div>
 </section>
 
-<section class="calc-sec" id="calculator" hidden aria-label="Калькулятор стоимости">
+<section class="banner" aria-label="Единый склад">
   <div class="wrap">
-    <div class="calc-head">
-      <div>
-        <h2>Калькулятор стоимости</h2>
-        <p>Отметьте нужные услуги и укажите количество. Сумма пересчитывается сразу.</p>
-      </div>
-      <button type="button" class="x-btn" id="calc-x" aria-label="Свернуть калькулятор">✕</button>
+    <p><b>Единый склад:</b> используйте один склад для интернет-магазина и маркетплейсов. Видите остатки в одном месте и не замораживаете товар на складах площадок.</p>
+  </div>
+</section>
+
+<section class="sec" id="problems">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="h2">Узнаёте себя?</h2>
+      <p class="sub">Нажмите на ситуацию: покажем, как мы её закрываем.</p>
     </div>
-    <div class="calc-grid">
-      <div id="groups"></div>
-      <aside class="calc-total">
-        <div class="tot-label">Итого</div>
-        <div class="tot-sum" id="total">0 ₽</div>
-        <details id="breakdown">
-          <summary>Показать состав расчёта</summary>
-          <ul class="lines" id="lines"></ul>
-        </details>
-        <div class="calc-actions">
-          <button class="btn btn-line" id="copy-inline" type="button">Скопировать расчёт</button>
-          <button class="btn btn-line" id="reset-calc" type="button">Очистить поля</button>
-          <a class="btn btn-acc" data-calc-tg href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Написать в Telegram</a>
-          <a class="btn btn-acc" data-calc-wa href="https://wa.me/79776946400" target="_blank" rel="noopener">Написать в WhatsApp</a>
+    <div class="pgrid">
+      <div class="pcard reveal" style="--d:0s" role="button" tabindex="0" aria-expanded="false">
+        <div class="ibox">
+          <svg class="ani-beat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="ani-spin" d="M12 7v5l3 2"/></svg>
         </div>
-        <p class="calc-note">Расчёт предварительный, итог подтверждает менеджер. Паллета, если необходима, оплачивается отдельно.</p>
-        <button class="btn btn-dark" id="close-bottom" type="button" style="width:100%">Закрыть калькулятор</button>
-      </aside>
+        <h3>Заказ уходит позже срока</h3>
+        <p class="pain">Опоздание с отгрузкой портит рейтинг карточки и приводит к штрафам.</p>
+        <div class="sol"><div><p><b>Как решаем:</b> заказы приходят к нам по API-интеграции и сразу уходят в сборку, без ручного переноса. Срок отгрузки фиксируем в договоре.</p></div></div>
+        <span class="more">Как мы решаем <i>+</i></span>
+      </div>
+      <div class="pcard reveal" style="--d:.08s" role="button" tabindex="0" aria-expanded="false">
+        <div class="ibox">
+          <svg class="ani-beat" viewBox="0 0 24 24"><path d="M4 20V13M10 20V6M16 20v-9M22 20H2"/></svg>
+        </div>
+        <h3>Не видно, сколько товара на складе</h3>
+        <p class="pain">Остатки разбросаны, цифры расходятся, а вопросы теряются в мессенджерах.</p>
+        <div class="sol"><div><p><b>Как решаем:</b> остатки видно в личном кабинете WMS «Целиком». Все вопросы по товару в одном месте, ответ в течение 10 минут.</p></div></div>
+        <span class="more">Как мы решаем <i>+</i></span>
+      </div>
+      <div class="pcard reveal" style="--d:.16s" role="button" tabindex="0" aria-expanded="false">
+        <div class="ibox">
+          <svg class="ani-scan" viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3"/><path class="ani-scan" d="M7 12h10"/></svg>
+        </div>
+        <h3>Товар теряется или пересортируется</h3>
+        <p class="pain">Потерянные единицы и перепутанные артикулы — это деньги и недовольные покупатели.</p>
+        <div class="sol"><div><p><b>Как решаем:</b> принимаем по накладной с пересчётом и размещаем по адресам хранения. Ответственность за потерю и порчу фиксируем в договоре.</p></div></div>
+        <span class="more">Как мы решаем <i>+</i></span>
+      </div>
+      <div class="pcard reveal" style="--d:.24s" role="button" tabindex="0" aria-expanded="false">
+        <div class="ibox">
+          <svg class="ani-sway" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Боитесь снова ошибиться с ФФ</h3>
+        <p class="pain">Прошлый склад подвёл, и новый может повторить ту же историю. Рисковать большим объёмом страшно.</p>
+        <div class="sol"><div><p><b>Как решаем:</b> начинаем с первой партии. Проверяете приёмку, сборку и отгрузку, и только потом увеличиваете объём. Тарифы видно заранее в калькуляторе.</p></div></div>
+        <span class="more">Как мы решаем <i>+</i></span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec-alt" id="warehouse">
+<div class="flow" id="flow">
+
+<section class="sec sec-alt" id="start">
   <div class="wrap">
-    <div class="wh">
+    <div class="head reveal">
+      <h2 class="h2">Проведём за руку</h2>
+      <p class="sub">Четыре шага от звонка до первой отгрузки. На каждом шаге вы знаете, что будет дальше.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" style="--d:0s">
+        <span class="num">01</span>
+        <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+        <h3>Звонок или сообщение</h3>
+        <p>Расскажете, что продаёте и на каких маркетплейсах. Ответим в течение 10 минут.</p>
+      </div>
+      <div class="step reveal" style="--d:.08s">
+        <span class="num">02</span>
+        <div class="ibox"><svg class="ani-sway" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div>
+        <h3>Разбор товара и расчёт</h3>
+        <p>Смотрим габариты и категорию, подбираем схему FBS или FBO. Стоимость считаем в калькуляторе.</p>
+      </div>
+      <div class="step reveal" style="--d:.16s">
+        <span class="num">03</span>
+        <div class="ibox"><svg class="ani-beat" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg></div>
+        <h3>Первая партия</h3>
+        <p>Привозите товар (партии от 100 единиц). Проверяем приёмку и работу с остатками, вы видите результат.</p>
+      </div>
+      <div class="step reveal" style="--d:.24s">
+        <span class="num">04</span>
+        <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <h3>Первая отгрузка</h3>
+        <p>Собираем и отправляем заказы на маркетплейс. Дальше работаем по согласованному графику.</p>
+      </div>
+    </div>
+    <div class="checklist reveal">
+      <div>
+        <h3>Что подготовить к звонку</h3>
+        <p>Этого достаточно, чтобы мы сразу назвали стоимость и сроки.</p>
+      </div>
+      <ul>
+        <li>Список товаров: артикулы или названия</li>
+        <li>Габариты и вес упаковки одной единицы</li>
+        <li>Категории товара</li>
+        <li>Схема: FBS (заказы со склада) или FBO (поставка на склад маркетплейса)</li>
+        <li>Желаемые сроки первой отгрузки</li>
+      </ul>
+      <a class="btn btn-primary" href="tel:+79776946400">Позвонить и обсудить</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trust">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="h2">Почему можно доверять</h2>
+      <p class="sub">Всё, что обещаем, закреплено: в договоре, в личном кабинете и в первой партии.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tcard reveal" style="--d:0s">
+        <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <h3>Один склад для WB и Ozon</h3>
+        <p>Отгружаем заказы на разные маркетплейсы из единого стока, не замораживая товар на площадках.</p>
+      </div>
+      <div class="tcard reveal" style="--d:.08s">
+        <div class="ibox"><svg class="ani-beat" viewBox="0 0 24 24"><path d="M4 20V13M10 20V6M16 20v-9M22 20H2"/></svg></div>
+        <h3>Остатки в личном кабинете</h3>
+        <p>Личный кабинет WMS «Целиком»: видно, сколько товара сейчас на складе.</p>
+      </div>
+      <div class="tcard reveal" style="--d:.16s">
+        <div class="ibox"><svg class="ani-sway" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg></div>
+        <h3>Условия в договоре</h3>
+        <p>Сроки обработки и ответственность за потерю и порчу товара фиксируем письменно до начала работы.</p>
+      </div>
+      <div class="tcard reveal" style="--d:.24s">
+        <div class="ibox"><svg class="ani-bob" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+        <h3>Работаем 7 дней в неделю</h3>
+        <p>Отвечаем в течение 10 минут на звонок, сообщение в Telegram или WhatsApp.</p>
+      </div>
+    </div>
+    <div class="wh reveal">
       <img src="sklad.jpg" alt="Склад 4F в Домодедово" loading="lazy">
-      <div class="reveal">
-        <h2>Склад в Домодедово</h2>
-        <p>Работаем с собственного склада в Домодедово. Адрес склада направим при согласовании поставки.</p>
+      <div>
+        <h3>Собственный склад в Домодедово</h3>
+        <p>Адрес склада направим при согласовании поставки.</p>
         <ul>
-          <li>Отгрузка на разные маркетплейсы с одного склада</li>
-          <li>Учёт в WMS «Целиком»</li>
           <li>Партии от 100 единиц</li>
+          <li>Приёмка за 24 часа с момента поступления товара на склад</li>
+          <li>Учёт в WMS «Целиком»</li>
+          <li>Отгрузка на Wildberries и Ozon с одного склада</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>Частые вопросы</h2></div>
-    <div class="faq reveal" style="max-width:820px;margin:0 auto">
-      <details><summary>Какие схемы работы вы поддерживаете?</summary><p>FBO — поставка товара на склад маркетплейса. FBS — сборка заказов со склада в Домодедово. Переключатель схем — в начале страницы.</p></details>
-      <details><summary>С какой партии можно начать?</summary><p>Принимаем партии от 100 единиц товара.</p></details>
-      <details><summary>Когда принимаете товар?</summary><p>Приёмка за 24 часа с момента поступления товара на склад.</p></details>
-      <details><summary>Есть ли интеграция с маркетплейсами?</summary><p>Да, работаем через API-интеграции. Информация по заказам передаётся автоматически.</p></details>
-      <details><summary>Как рассчитать стоимость?</summary><p>Откройте калькулятор стоимости: отметьте услуги и укажите количество. Итог подтверждает менеджер.</p></details>
-      <details><summary>Как зафиксировать условия?</summary><p>Сроки обработки и ответственность за их нарушение фиксируем в договоре.</p></details>
-    </div>
-  </div>
-</section>
+</div>
 
-<section class="sec-alt">
+<section class="sec sec-alt" id="volume">
   <div class="wrap">
-    <div class="consult reveal">
-      <h2>Не знаете, какие услуги нужны?</h2>
-      <p>Напишите нам: подскажем схему работы и ориентировочную стоимость.</p>
-      <div class="btns">
-        <a class="btn btn-acc" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn btn-ghost" href="https://wa.me/79776946400" target="_blank" rel="noopener">Написать в WhatsApp</a>
+    <div class="head reveal">
+      <h2 class="h2">Калькулятор объёма одной единицы</h2>
+      <p class="sub">Введите габариты товара с упаковкой в миллиметрах. Покажем объём в литрах и цену сборки FBS.</p>
+    </div>
+    <div class="vol-grid">
+      <div class="vcard reveal">
+        <h3>Габариты, мм</h3>
+        <div class="vfields">
+          <div><label for="vol-l">Длина</label><input id="vol-l" type="number" min="1" max="10000" inputmode="numeric" placeholder="200"></div>
+          <div><label for="vol-w">Ширина</label><input id="vol-w" type="number" min="1" max="10000" inputmode="numeric" placeholder="150"></div>
+          <div><label for="vol-h">Высота</label><input id="vol-h" type="number" min="1" max="10000" inputmode="numeric" placeholder="100"></div>
+        </div>
+        <p class="example">Пример: 200 × 150 × 100 мм = 3 000 000 мм³ = 3 л, сборка 55 ₽ за единицу. 1 л = 1 000 000 мм³.</p>
+        <div class="vbtns">
+          <button type="button" class="btn btn-primary" id="vol-tg" disabled>Уточнить в Telegram</button>
+          <button type="button" class="btn btn-ghost" id="vol-wa" disabled>Уточнить в WhatsApp</button>
+        </div>
+      </div>
+      <div class="vcard reveal" style="--d:.1s">
+        <h3>Результат</h3>
+        <div class="vres" id="vol-res" aria-live="polite"><p class="vhint">Введите три размера, чтобы увидеть объём и цену сборки.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="foot" id="contacts">
-  <div class="wrap foot-in">
+<section class="sec" id="calculator" hidden>
+  <div class="wrap">
+    <div class="calc-head">
+      <div>
+        <h2 class="h2" id="calc-title">Калькулятор стоимости</h2>
+        <p class="sub">Отметьте нужные услуги и укажите количество. Сумма пересчитывается сразу.</p>
+      </div>
+      <button type="button" class="calc-x" id="calc-x" aria-label="Закрыть калькулятор">✕</button>
+    </div>
+    <div class="calc-wrap">
+      <div id="groups"></div>
+      <aside class="calc-total">
+        <div class="tt">Итого</div>
+        <div class="sum" id="total">0 ₽</div>
+        <details id="breakdown">
+          <summary>Показать состав расчёта</summary>
+          <ul class="lines" id="lines"><li class="empty">Пока ничего не выбрано</li></ul>
+        </details>
+        <button type="button" class="btn btn-primary" id="copy-calc">Скопировать расчёт</button>
+        <button type="button" class="btn btn-ghost" id="tg-calc">Написать в Telegram</button>
+        <button type="button" class="btn btn-ghost" id="wa-calc">Написать в WhatsApp</button>
+        <button type="button" class="btn btn-ghost" id="reset-calc">Очистить поля</button>
+        <p class="calc-note">Расчёт предварительный, итог подтверждает менеджер. Паллета, если необходима, оплачивается отдельно.</p>
+        <button type="button" class="btn btn-ghost" id="close-bottom">Закрыть калькулятор</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="faq">
+  <div class="wrap">
+    <div class="head reveal" style="margin:0 auto;text-align:center">
+      <h2 class="h2">Частые вопросы</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Я новичок. С чего начать?</summary>
+        <p>Позвоните или напишите в Telegram или WhatsApp. Ответим в течение 10 минут, разберём ваш товар и подскажем, подходит ли FBS или FBO. Что подготовить к звонку, написано выше.</p>
+      </details>
+      <details>
+        <summary>Меня уже подводил другой ФФ. Почему вам можно верить?</summary>
+        <p>Не просим верить на слово. Сроки обработки и ответственность за потерю и порчу фиксируем в договоре, остатки видно в личном кабинете WMS «Целиком», а начать можно с первой партии и проверить работу.</p>
+      </details>
+      <details>
+        <summary>Что будет, если товар потеряют или испортят?</summary>
+        <p>Ответственность за потерю и порчу прописываем в договоре до начала работы. Условия обсуждаем заранее, а не после инцидента.</p>
+      </details>
+      <details>
+        <summary>Можно начать с небольшой партии?</summary>
+        <p>Принимаем партии от 100 единиц. Первую партию используем как пилот: проверяете приёмку, работу с остатками и отгрузку, и только потом увеличиваете объём.</p>
+      </details>
+      <details>
+        <summary>Как быстро принимаете товар?</summary>
+        <p>Приёмка за 24 часа с момента поступления товара на склад.</p>
+      </details>
+      <details>
+        <summary>Есть ли интеграция с маркетплейсами и как видеть остатки?</summary>
+        <p>Да, работаем через API-интеграции с маркетплейсами. Остатки доступны в личном кабинете WMS «Целиком».</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" id="final">
+  <div class="wrap reveal">
+    <h2 class="h2">Разберём вашу ситуацию за один звонок</h2>
+    <p class="sub">Расскажете про товар и маркетплейсы, а мы назовём стоимость и сроки. Ответим в течение 10 минут, работаем 7 дней в неделю.</p>
+    <a class="bigph" href="tel:+79776946400">+7 (977) 694-64-00</a>
+    <div class="btns">
+      <a class="btn btn-primary" href="tel:+79776946400">Позвонить</a>
+      <a class="btn btn-ghost" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn btn-ghost" href="https://wa.me/79776946400" target="_blank" rel="noopener">Написать в WhatsApp</a>
+    </div>
+    <button type="button" class="link-btn" data-open-calc>Или рассчитать стоимость →</button>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap fgrid">
     <div>
-      <p><strong style="color:#fff">4F FULFILLMENT</strong></p>
-      <p>Склад в Домодедово</p>
-      <p>© <span id="year"></span> 4F Fulfillment</p>
+      <h4>4F FULFILLMENT</h4>
+      <p>Склад в Домодедово. Адрес направим при согласовании поставки.</p>
     </div>
     <div>
-      <p>Телефон: <a href="tel:+79776946400">+7 (977) 694-64-00</a></p>
-      <p>Дополнительный: <a href="tel:+79999906400">+7 (999) 990-64-00</a></p>
-      <p>Почта: <a href="mailto:dmd.4f@yandex.ru">dmd.4f@yandex.ru</a></p>
-      <p>
-        <a href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Telegram</a> ·
+      <h4>Разделы</h4>
+      <div class="flist">
+        <a href="#calculator">Калькулятор стоимости</a>
+        <a href="#volume">Объём единицы</a>
+        <a href="#faq">Частые вопросы</a>
+      </div>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <div class="flist">
+        <a href="tel:+79776946400">+7 (977) 694-64-00</a>
+        <a href="tel:+79999906400">+7 (999) 990-64-00</a>
+        <a href="mailto:dmd.4f@yandex.ru">dmd.4f@yandex.ru</a>
+      </div>
+    </div>
+    <div>
+      <h4>Мессенджеры</h4>
+      <div class="flist">
+        <a href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Telegram</a>
         <a href="https://wa.me/79776946400" target="_blank" rel="noopener">WhatsApp</a>
-      </p>
+      </div>
     </div>
+  </div>
+  <div class="wrap">
+    <div class="copy">© <span id="year"></span> 4F FULFILLMENT</div>
   </div>
 </footer>
 
-<aside class="sticky" id="sticky" hidden>
-  <div class="wrap st-in">
-    <div><small>Итого по расчёту</small><b id="sticky-price">0 ₽</b></div>
-    <div class="st-btns">
-      <button class="btn btn-line" id="sticky-details" type="button">Состав расчёта</button>
-      <button class="btn btn-line" id="sticky-copy" type="button">Скопировать</button>
-      <a class="btn btn-acc" data-calc-tg href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Telegram</a>
-      <a class="btn btn-acc" data-calc-wa href="https://wa.me/79776946400" target="_blank" rel="noopener">WhatsApp</a>
-      <button class="x-btn" id="sticky-x" type="button" aria-label="Свернуть калькулятор">✕</button>
-    </div>
+<div class="mbar" aria-label="Быстрая связь">
+  <a class="btn btn-primary" href="tel:+79776946400">Позвонить</a>
+  <a class="btn btn-ghost" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Telegram</a>
+</div>
+
+<div class="sticky" id="sticky">
+  <div>Итого <b id="sticky-price">0 ₽</b></div>
+  <div class="st-btns">
+    <button type="button" class="btn btn-ghost" id="sticky-tg">Telegram</button>
+    <button type="button" class="btn btn-primary" id="sticky-wa">WhatsApp</button>
+    <button type="button" class="st-x" id="sticky-x" aria-label="Закрыть калькулятор">✕</button>
   </div>
-</aside>
+</div>
 
-<button class="to-top" id="toTop" type="button" aria-label="Наверх страницы">
-  <svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+<button type="button" class="totop" id="toTop" aria-label="Наверх">
+  <svg class="ani-bob" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
 'use strict';
-var MSG_TG='https://t.me/F1rstFamilyFulFillment';
-var MSG_WA='https://wa.me/79776946400';
-var lastMsg='';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var TG='https://t.me/F1rstFamilyFulFillment', WA='https://wa.me/79776946400';
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function $(s){return document.querySelector(s)}
-function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
-function on(s,ev,fn){var el=$(s); if(el) el.addEventListener(ev,fn)}
-function fmt(n){return Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')}
+$('#year').textContent=new Date().getFullYear();
 
-function legacyCopy(t){
-  var ta=document.createElement('textarea');
-  ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
-  document.body.appendChild(ta); ta.select();
-  try{document.execCommand('copy')}catch(e){}
-  document.body.removeChild(ta);
-}
+/* Уведомления и копирование */
+var toastEl=$('#toast'),toastT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2800)}
+function fmt(n){return n.toLocaleString('ru-RU')+' ₽'}
+function clamp(v){var n=Math.floor(Number(v));if(!isFinite(n)||n<0)return 0;return Math.min(n,1000000)}
 function copyText(t){
-  if(navigator.clipboard && window.isSecureContext){
-    return navigator.clipboard.writeText(t).catch(function(){legacyCopy(t)});
-  }
-  legacyCopy(t);
-  return Promise.resolve();
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}
+  return new Promise(function(res,rej){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();var ok=false;
+    try{ok=document.execCommand('copy')}catch(e){}
+    ta.remove();ok?res():rej();
+  });
 }
-var toastTimer;
-function toast(t){
-  var el=$('#toast'); if(!el) return;
-  el.textContent=t; el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){el.classList.remove('show')},2400);
+function openTg(text){
+  copyText(text).then(function(){toast('Текст скопирован. Вставьте его в чат (Ctrl+V)')},function(){toast('Не удалось скопировать. Выделите текст вручную')});
+  window.open(TG,'_blank','noopener');
 }
+function openWa(text){window.open(WA+(text?'?text='+encodeURIComponent(text):''),'_blank','noopener')}
 
-/* Появление блоков при прокрутке */
-var io=null;
-if('IntersectionObserver' in window){
-  io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add('is-visible'); io.unobserve(en.target);}
-    });
+/* Появление блоков */
+var revealEls=$$('.reveal');
+if(reduce||!('IntersectionObserver' in window)){
+  revealEls.forEach(function(el){el.classList.add('in')});
+}else{
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
   },{threshold:.12});
+  revealEls.forEach(function(el){io.observe(el)});
 }
-$$('.reveal').forEach(function(el){ if(io) io.observe(el); else el.classList.add('is-visible'); });
 
-/* Стрелка наверх */
-var toTop=$('#toTop');
-function onScroll(){ if(toTop) toTop.classList.toggle('show', window.scrollY>500); }
-window.addEventListener('scroll',onScroll,{passive:true});
-onScroll();
-on('#toTop','click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
-
-/* Копирование текста для ссылок с data-msg */
-document.addEventListener('click',function(e){
-  var a=e.target.closest ? e.target.closest('a[data-msg]') : null;
-  if(a && a.dataset.msg){
-    copyText(a.dataset.msg).then(function(){
-      toast('Текст расчёта скопирован. В Telegram вставьте его в чат (Ctrl+V)');
-    });
-  }
+/* Переключатель «Новичок / Работал с другим ФФ» */
+var AUD={
+  'new':'Поможем с нуля: подскажем схему FBS или FBO, посчитаем стоимость и проведём до первой отгрузки на Wildberries и Ozon.',
+  'exp':'Покажем, как мы закрываем риски, из-за которых селлеры теряют деньги: сроки, пересорт, остатки и ответственность за товар.'
+};
+$$('.aud button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var a=b.getAttribute('data-aud');
+    document.body.setAttribute('data-aud',a);
+    $$('.aud button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    $('#heroDesc').textContent=AUD[a];
+  });
 });
 
-/* Калькулятор объёма одной единицы */
-function initVolume(){
-  var L=$('#vol-l'), W=$('#vol-w'), H=$('#vol-h'), out=$('#vol-res');
-  if(!L||!W||!H||!out) return;
-  function read(el){
-    var v=Number(el.value);
-    return (el.value!=='' && Number.isInteger(v) && v>=1 && v<=10000) ? v : 0;
-  }
-  function calc(){
-    var l=read(L), w=read(W), h=read(H);
-    if(!l||!w||!h){
-      out.innerHTML='<p class="vol-hint">Введите длину, ширину и высоту в миллиметрах (от 1 до 10 000). Результат появится здесь.</p>';
-      return;
-    }
-    var mm=l*w*h, lit=mm/1000000;
-    var litTxt=lit.toLocaleString('ru-RU',{maximumFractionDigits:3}).replace(/\s/g,' ');
-    var price=lit<=1 ? 35 : (lit<=5 ? 55 : null);
-    var priceTxt=price ? price+' ₽ за единицу' : 'уточните у менеджера';
-    var msg='Здравствуйте! Хочу уточнить стоимость сборки FBS. Габариты одной единицы с упаковкой: '+l+' × '+w+' × '+h+' мм, объём '+litTxt+' л, '+(price ? 'сборка '+price+' ₽ за единицу.' : 'стоимость сборки уточню у менеджера.');
-    out.innerHTML=
-      '<div class="vol-out">'+
-        '<div class="vo"><span>Формула</span><b>'+l+' × '+w+' × '+h+' = '+fmt(mm)+' мм³</b></div>'+
-        '<div class="vo"><span>Объём</span><b>'+litTxt+' л</b></div>'+
-        '<div class="vo vo-acc"><span>Сборка FBS</span><b>'+priceTxt+'</b></div>'+
-      '</div>'+
-      '<div class="btns">'+
-        '<a class="btn btn-acc" id="vol-tg" href="'+MSG_TG+'" target="_blank" rel="noopener">Уточнить в Telegram</a>'+
-        '<a class="btn btn-line" id="vol-wa" href="'+MSG_WA+'" target="_blank" rel="noopener">Уточнить в WhatsApp</a>'+
-      '</div>';
-    var tg=$('#vol-tg'), wa=$('#vol-wa');
-    if(tg) tg.dataset.msg=msg;
-    if(wa) wa.href=MSG_WA+'?text='+encodeURIComponent(msg);
-  }
-  [L,W,H].forEach(function(el){ el.addEventListener('input',calc); });
-  calc();
-}
+/* Переключатель FBS / FBO */
+var sw=$('#sw'),fboLink=$('.opt-fbo');
+function setFbo(on){sw.classList.toggle('fbo',on)}
+fboLink.addEventListener('mouseenter',function(){setFbo(true)});
+fboLink.addEventListener('focus',function(){setFbo(true)});
+fboLink.addEventListener('blur',function(){setFbo(false)});
+sw.addEventListener('mouseleave',function(){setFbo(false)});
+setTimeout(function(){
+  setFbo(true);
+  setTimeout(function(){if(!sw.matches(':hover')&&document.activeElement!==fboLink)setFbo(false)},1100);
+},1200);
 
-/* Калькулятор стоимости */
+/* Калькулятор объёма */
+var vl=$('#vol-l'),vw=$('#vol-w'),vh=$('#vol-h'),vres=$('#vol-res'),vtg=$('#vol-tg'),vwa=$('#vol-wa');
+function volCalc(){
+  var l=clamp(vl.value),w=clamp(vw.value),h=clamp(vh.value);
+  if(!(l&&w&&h))return null;
+  var mm3=l*w*h;
+  return {l:l,w:w,h:h,mm3:mm3,liters:mm3/1000000,price:mm3<=1000000?35:(mm3<=5000000?55:null)};
+}
+function volUpdate(){
+  var r=volCalc();
+  vtg.disabled=vwa.disabled=!r;
+  if(!r){vres.innerHTML='<p class="vhint">Введите три размера, чтобы увидеть объём и цену сборки.</p>';return}
+  var lit=r.liters.toLocaleString('ru-RU',{maximumFractionDigits:3});
+  vres.innerHTML='<p class="vf">'+r.l+' × '+r.w+' × '+r.h+' = '+r.mm3.toLocaleString('ru-RU')+' мм³</p>'+
+    '<p class="vl">'+lit+' л</p>'+
+    (r.price?'<p>Сборка FBS: <b>'+r.price+' ₽</b> за единицу</p>':'<p><b>Свыше 5 л:</b> стоимость сборки уточним у менеджера</p>');
+}
+function volText(){
+  var r=volCalc();if(!r)return '';
+  var lit=r.liters.toLocaleString('ru-RU',{maximumFractionDigits:3});
+  var tail=r.price?'сборка '+r.price+' ₽ за единицу.':'стоимость сборки уточню у менеджера.';
+  return 'Здравствуйте! Хочу уточнить стоимость сборки FBS. Габариты одной единицы с упаковкой: '+r.l+' × '+r.w+' × '+r.h+' мм, объём '+lit+' л, '+tail;
+}
+[vl,vw,vh].forEach(function(i){i.addEventListener('input',volUpdate)});
+vtg.addEventListener('click',function(){openTg(volText())});
+vwa.addEventListener('click',function(){openWa(volText())});
+volUpdate();
+
+/* Калькулятор стоимости: [id, название, цена, тип, единица] */
 var GROUPS=[
-  {t:'Приёмка и проверка', items:[
-    {id:'recv',n:'Приёмка и пересчёт',p:5,u:'шт.',note:'стандартный тариф; акцию подтвердит менеджер'},
-    {id:'sort',n:'Сортировка',p:5,u:'шт.'},
-    {id:'vis',n:'Визуальная проверка',p:5,u:'шт.'},
-    {id:'b1',n:'Проверка на брак: другие категории',p:10,u:'шт.'},
-    {id:'b2',n:'Проверка на брак: техника',p:15,u:'шт.'}
-  ]},
-  {t:'Маркировка и стикерование', note:'печать и нанесение включены; «Честный знак» согласовать с менеджером', items:[
-    {id:'s1',n:'Этикетка 58×40 мм',p:5,u:'шт.'},
-    {id:'s2',n:'Этикетка 75×120 мм',p:7,u:'шт.'},
-    {id:'chz',n:'Код «Честный знак»',p:9,u:'шт.'},
-    {id:'s3',n:'Совмещённая этикетка',p:12,u:'шт.'}
-  ]},
-  {t:'Комплектация и упаковка', items:[
-    {id:'ins',n:'Вложение вкладыша',p:5,u:'шт.'},
-    {id:'bagc',n:'Упаковка в пакет клиента',p:5,u:'шт.'},
-    {id:'bopp1',n:'БОПП до 25 см',p:12,u:'шт.'},
-    {id:'bopp2',n:'БОПП до 45 см',p:14,u:'шт.'},
-    {id:'zip1',n:'ZIP 20×25 см',p:16,u:'шт.'},
-    {id:'zip2',n:'ZIP 25×30 см',p:17,u:'шт.'},
-    {id:'pvd',n:'ПВД до 20 см',p:16,u:'шт.'},
-    {id:'bub',n:'Воздушно-пузырчатый до 20 см',p:16,u:'шт.'},
-    {id:'kit',n:'Сборка комплектов',type:'kit',note:'10 ₽ за комплект до 3 товаров; каждый товар сверх 3 — +3 ₽'}
-  ]},
-  {t:'Короба, паллеты, хранение', items:[
-    {id:'box',n:'Упаковка в короб 60×40×40 см',p:150,u:'шт.',note:'короб включён'},
-    {id:'boxc',n:'Короб клиента',p:100,u:'шт.'},
-    {id:'pal',n:'Паллетирование',p:750,u:'за паллету',note:'сама паллета отдельно, в итог не входит'},
-    {id:'hbox',n:'Хранение коробов',p:5,type:'store',u:'за короб в сутки'},
-    {id:'hpal',n:'Хранение паллет',p:50,type:'store',u:'за паллету в сутки'}
-  ]},
-  {t:'Сборка FBS и забор', items:[
-    {id:'asm',n:'Сборка FBS',type:'asm',note:'за единицу; объём свыше 5 л — уточните у менеджера',opts:[{n:'до 1 л включительно',p:35},{n:'свыше 1 до 5 л',p:55}]},
-    {id:'pick',n:'Забор партии',type:'pick',note:'за рейс; объём более 6 м³ — отдельно',opts:[{n:'до 1 м³',p:1800},{n:'свыше 1 до 3 м³',p:3000},{n:'свыше 3 до 6 м³',p:6000}]}
-  ]}
+  {t:'Приёмка и проверка',note:'',items:[
+    ['recv','Приёмка и пересчёт',5,'q','шт.'],
+    ['sort','Сортировка',5,'q','шт.'],
+    ['vis','Визуальная проверка',5,'q','шт.'],
+    ['brk','Проверка на брак: другие категории',10,'q','шт.'],
+    ['brkt','Проверка на брак: техника',15,'q','шт.']]},
+  {t:'Маркировка и стикерование',note:'Печать и нанесение включены. «Честный знак» согласуем с менеджером.',items:[
+    ['l58','Этикетка 58×40 мм',5,'q','шт.'],
+    ['l75','Этикетка 75×120 мм',7,'q','шт.'],
+    ['cz','Код «Честный знак»',9,'q','шт.'],
+    ['comb','Совмещённая этикетка',12,'q','шт.']]},
+  {t:'Комплектация и упаковка',note:'',items:[
+    ['ins','Вложение вкладыша',5,'q','шт.'],
+    ['bag','Упаковка в пакет клиента',5,'q','шт.'],
+    ['b25','БОПП до 25 см',12,'q','шт.'],
+    ['b45','БОПП до 45 см',14,'q','шт.'],
+    ['z20','ZIP 20×25 см',16,'q','шт.'],
+    ['z25','ZIP 25×30 см',17,'q','шт.'],
+    ['pvd','ПВД до 20 см',16,'q','шт.'],
+    ['bub','Воздушно-пузырчатый до 20 см',16,'q','шт.'],
+    ['kit','Сборка комплектов',10,'kit','за комплект до 3 товаров, +3 ₽ за каждый сверх 3']]},
+  {t:'Короба и паллеты',note:'Сама паллета, если необходима, оплачивается отдельно и в итог не входит.',items:[
+    ['bx','Упаковка в короб 60×40×40 см',150,'q','шт. (короб включён)'],
+    ['bxc','Короб клиента',100,'q','шт.'],
+    ['pal','Паллетирование',750,'q','за паллету']]},
+  {t:'Хранение',note:'Заполните оба поля: количество и срок в сутках.',items:[
+    ['sb','Хранение коробов',5,'st','за короб в сутки'],
+    ['sp','Хранение паллет',50,'st','за паллету в сутки']]},
+  {t:'Сборка FBS и забор партии',note:'Свыше 5 л — стоимость сборки уточните у менеджера. Забор более 6 м³ — отдельно.',items:[
+    ['f1','Сборка FBS: до 1 л включительно',35,'q','за единицу'],
+    ['f5','Сборка FBS: свыше 1 до 5 л включительно',55,'q','за единицу'],
+    ['p1','Забор партии: до 1 м³',1800,'c','за рейс'],
+    ['p3','Забор партии: свыше 1 до 3 м³',3000,'c','за рейс'],
+    ['p6','Забор партии: свыше 3 до 6 м³',6000,'c','за рейс']]}
 ];
+var S={};
+var groupsEl=$('#groups');
 
-function flatItems(){
-  var a=[];
-  GROUPS.forEach(function(g){ g.items.forEach(function(it){ a.push(it); }); });
-  return a;
+function twoInputs(id,name,la,lb){
+  return '<input class="inp" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="0" data-id="'+id+'" data-k="a" aria-label="'+name+': '+la+'">'+
+         '<span class="il">'+la+'</span>'+
+         '<input class="inp" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="0" data-id="'+id+'" data-k="b" aria-label="'+name+': '+lb+'">'+
+         '<span class="il">'+lb+'</span>';
 }
-function cf(id,f,ph,lbl){
-  return '<label class="cf"><span>'+lbl+'</span><input type="number" inputmode="numeric" min="0" max="1000000" step="1" placeholder="'+ph+'" data-id="'+id+'" data-f="'+f+'"></label>';
-}
-function opt(id,i,o,checked){
-  return '<label class="opt"><input type="radio" name="r-'+id+'" value="'+i+'"'+(checked?' checked':'')+'><span>'+o.n+' — '+fmt(o.p)+' ₽</span></label>';
-}
-function rowHTML(it){
-  var meta='';
-  if(it.type!=='asm' && it.type!=='pick'){
-    meta='<small>'+(it.p?fmt(it.p)+' ₽':'')+(it.u?' '+it.u:'')+'</small>';
+function rowHtml(it){
+  var id=it[0],name=it[1],p=it[2],k=it[3],u=it[4],inp;
+  if(k==='q'){
+    inp='<input class="inp" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="0" data-id="'+id+'" data-k="a" aria-label="'+name+', количество"><span class="il">шт.</span>';
+  }else if(k==='c'){
+    inp='<input class="chk" type="checkbox" data-id="'+id+'" data-k="a" aria-label="'+name+'">';
+  }else if(k==='st'){
+    inp=twoInputs(id,name,'шт.','сут.');
+  }else{
+    inp=twoInputs(id,name,'компл.','тов. в компл.');
   }
-  var note=it.note?'<em class="cnote">'+it.note+'</em>':'';
-  var ctrl='';
-  if(it.type==='kit'){
-    ctrl=cf(it.id,'a','0','комплектов')+cf(it.id,'b','0','товаров в комплекте');
-  } else if(it.type==='store'){
-    ctrl=cf(it.id,'a','0','количество')+cf(it.id,'b','0','дней');
-  } else if(it.type==='asm'){
-    ctrl=it.opts.map(function(o,i){return opt(it.id,i,o,i===0)}).join('')+cf(it.id,'q','0','единиц');
-  } else if(it.type==='pick'){
-    ctrl=it.opts.map(function(o,i){return opt(it.id,i,o,false)}).join('');
-  } else {
-    ctrl=cf(it.id,'q','0','шт.');
-  }
-  return '<div class="crow" data-row="'+it.id+'">'+
-    '<div class="cinfo"><b>'+it.n+'</b>'+meta+note+'<span class="chint" data-hint="'+it.id+'"></span></div>'+
-    '<div class="cctrl">'+ctrl+'</div>'+
-    '<div class="csum" data-sum="'+it.id+'">0 ₽</div>'+
-  '</div>';
+  return '<div class="row"><div><div class="rn">'+name+'</div><div class="rp">'+p+' ₽ '+u+'</div></div><div class="inps">'+inp+'</div></div>';
 }
-function renderCalc(){
-  var box=$('#groups'); if(!box) return;
-  box.innerHTML=GROUPS.map(function(g){
-    return '<div class="grp"><h3>'+g.t+'</h3>'+(g.note?'<p class="gnote">'+g.note+'</p>':'')+
-      g.items.map(rowHTML).join('')+'</div>';
-  }).join('');
+groupsEl.innerHTML=GROUPS.map(function(g){
+  return '<div class="grp"><h3>'+g.t+'</h3>'+(g.note?'<p class="gnote">'+g.note+'</p>':'')+g.items.map(rowHtml).join('')+'</div>';
+}).join('');
+
+function onField(e){
+  var t=e.target,id=t.getAttribute('data-id');
+  if(!id)return;
+  var k=t.getAttribute('data-k');
+  S[id]=S[id]||{};
+  S[id][k]=t.type==='checkbox'?t.checked:t.value;
+  recalc();
 }
-function getVal(id,f){
-  var el=document.querySelector('input[data-id="'+id+'"][data-f="'+f+'"]');
-  if(!el) return 0;
-  var raw=el.value;
-  if(raw==='') return 0;
-  var v=Math.floor(Number(raw));
-  if(!isFinite(v)||v<0) v=0;
-  if(v>1000000) v=1000000;
-  if(String(v)!==raw) el.value=v;
-  return v;
-}
-function checkedOpt(id){
-  return document.querySelector('input[name="r-'+id+'"]:checked');
-}
-function itemCost(it){
-  var r={c:0,t:'',hint:''};
-  if(it.type==='kit'){
-    var a=getVal(it.id,'a'), b=getVal(it.id,'b');
-    if(a&&b){ var per=10+3*Math.max(0,b-3); r.c=a*per; r.t=a+' компл. × '+per+' ₽'; }
-    else if(a||b){ r.hint='заполните оба поля'; }
-  } else if(it.type==='store'){
-    var s1=getVal(it.id,'a'), s2=getVal(it.id,'b');
-    if(s1&&s2){ r.c=s1*s2*it.p; r.t=s1+' × '+s2+' дн. × '+it.p+' ₽'; }
-    else if(s1||s2){ r.hint='заполните оба поля'; }
-  } else if(it.type==='asm'){
-    var q=getVal(it.id,'q'), ch=checkedOpt(it.id);
-    if(q&&ch){ var o=it.opts[+ch.value]; r.c=q*o.p; r.t=q+' ед. × '+o.p+' ₽ ('+o.n+')'; }
-  } else if(it.type==='pick'){
-    var ch2=checkedOpt(it.id);
-    if(ch2){ var o2=it.opts[+ch2.value]; r.c=o2.p; r.t=o2.n+', 1 рейс'; }
-  } else {
-    var n=getVal(it.id,'q');
-    if(n){ r.c=n*it.p; r.t=n+' × '+it.p+' ₽'; }
-  }
-  return r;
-}
-function buildMsg(lines,total){
-  if(!lines.length) return 'Здравствуйте! Хочу рассчитать обработку партии на складе 4F.';
-  return ['Здравствуйте! Прошу проверить расчёт обработки партии и подтвердить стоимость.']
-    .concat(lines.map(function(l){return '• '+l}))
-    .concat(['Итого: '+fmt(total)+' ₽.','Расчёт предварительный, итог подтверждает менеджер. Паллета, если необходима, оплачивается отдельно.'])
-    .join('\n');
+groupsEl.addEventListener('input',onField);
+groupsEl.addEventListener('change',onField);
+
+function calcAll(){
+  var lines=[],total=0;
+  GROUPS.forEach(function(g){
+    g.items.forEach(function(it){
+      var id=it[0],name=it[1],p=it[2],k=it[3];
+      var v=S[id]||{},sum=0,det='';
+      if(k==='q'){
+        var n=clamp(v.a);
+        if(n>0){sum=p*n;det=n+' × '+p+' ₽'}
+      }else if(k==='c'){
+        if(v.a){sum=p}
+      }else if(k==='st'){
+        var cnt=clamp(v.a),days=clamp(v.b);
+        if(cnt>0&&days>0){sum=p*cnt*days;det=cnt+' шт. × '+days+' сут. × '+p+' ₽'}
+      }else if(k==='kit'){
+        var kits=clamp(v.a),items=clamp(v.b);
+        if(kits>0&&items>0){
+          var per=10+3*Math.max(0,items-3);
+          sum=kits*per;det=kits+' компл. × '+per+' ₽ ('+items+' тов. в комплекте)';
+        }
+      }
+      if(sum>0){total+=sum;lines.push({name:name,det:det,sum:sum})}
+    });
+  });
+  return {lines:lines,total:total};
 }
 function recalc(){
-  var total=0, lines=[];
-  flatItems().forEach(function(it){
-    var r=itemCost(it);
-    total+=r.c;
-    var s=document.querySelector('[data-sum="'+it.id+'"]'); if(s) s.textContent=fmt(r.c)+' ₽';
-    var h=document.querySelector('[data-hint="'+it.id+'"]'); if(h) h.textContent=r.hint||'';
-    var row=document.querySelector('[data-row="'+it.id+'"]'); if(row) row.classList.toggle('is-on', r.c>0);
-    if(r.c>0) lines.push(it.n+(r.t?' ('+r.t+')':'')+' — '+fmt(r.c)+' ₽');
-  });
-  var msg=buildMsg(lines,total);
-  lastMsg=msg;
-  var tp=$('#total'); if(tp) tp.textContent=fmt(total)+' ₽';
-  var sp=$('#sticky-price'); if(sp) sp.textContent=fmt(total)+' ₽';
-  var ul=$('#lines');
-  if(ul) ul.innerHTML=lines.length ? lines.map(function(l){return '<li>'+l+'</li>'}).join('') : '<li>Пока ничего не выбрано</li>';
-  $$('[data-calc-tg]').forEach(function(a){ a.dataset.msg=msg; });
-  $$('[data-calc-wa]').forEach(function(a){ a.href=MSG_WA+'?text='+encodeURIComponent(msg); });
+  var r=calcAll();
+  $('#total').textContent=fmt(r.total);
+  $('#sticky-price').textContent=fmt(r.total);
+  $('#lines').innerHTML=r.lines.length?r.lines.map(function(l){
+    return '<li><span>'+l.name+(l.det?' <small>('+l.det+')</small>':'')+'</span><b>'+fmt(l.sum)+'</b></li>';
+  }).join(''):'<li class="empty">Пока ничего не выбрано</li>';
 }
-function initCalc(){
-  var box=$('#groups'); if(!box) return;
-  renderCalc();
-  box.addEventListener('input',recalc);
-  box.addEventListener('change',recalc);
-  var calcSec=$('#calculator'), sticky=$('#sticky');
-
-  function setSticky(on){
-    if(!sticky) return;
-    sticky.hidden=!on;
-    document.body.classList.toggle('has-sticky',on);
-  }
-  function openCalc(scroll){
-    if(!calcSec) return;
-    calcSec.hidden=false;
-    setSticky(true);
-    var hb=$('#hero-calc'); if(hb) hb.setAttribute('aria-expanded','true');
-    if(scroll) calcSec.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  function closeCalc(){
-    if(!calcSec) return;
-    calcSec.hidden=true;
-    setSticky(false);
-    var hb=$('#hero-calc');
-    if(hb){
-      hb.setAttribute('aria-expanded','false');
-      hb.scrollIntoView({behavior:'smooth',block:'center'});
-      hb.focus({preventScroll:true});
-    }
-  }
-
-  on('#hero-calc','click',function(){ openCalc(true); });
-  on('#menu-calc','click',function(e){ e.preventDefault(); openCalc(true); });
-  on('#calc-x','click',closeCalc);
-  on('#close-bottom','click',closeCalc);
-  on('#sticky-x','click',closeCalc);
-  on('#sticky-details','click',function(){
-    openCalc(true);
-    var d=$('#breakdown'); if(d) d.open=true;
-  });
-  on('#copy-inline','click',function(){ copyText(lastMsg).then(function(){toast('Расчёт скопирован');}); });
-  on('#sticky-copy','click',function(){ copyText(lastMsg).then(function(){toast('Расчёт скопирован');}); });
-  on('#reset-calc','click',function(){
-    $$('#groups input[type="number"]').forEach(function(i){ i.value=''; });
-    $$('#groups input[type="radio"]').forEach(function(r){ r.checked=(r.name==='r-asm' && r.value==='0'); });
-    recalc();
-  });
-
+function calcText(){
+  var r=calcAll();
+  if(!r.lines.length)return 'Здравствуйте! Хочу рассчитать обработку партии на складе 4F.';
+  return ['Здравствуйте! Прошу проверить расчёт обработки партии и подтвердить стоимость.']
+    .concat(r.lines.map(function(l){return '• '+l.name+(l.det?' ('+l.det+')':'')+' — '+fmt(l.sum)}))
+    .concat(['Итого: '+fmt(r.total)+'.','Расчёт предварительный, итог подтверждает менеджер. Паллета, если необходима, оплачивается отдельно.'])
+    .join('\n');
+}
+$('#copy-calc').addEventListener('click',function(){
+  copyText(calcText()).then(function(){toast('Расчёт скопирован')},function(){toast('Не удалось скопировать')});
+});
+$('#tg-calc').addEventListener('click',function(){openTg(calcText())});
+$('#sticky-tg').addEventListener('click',function(){openTg(calcText())});
+$('#wa-calc').addEventListener('click',function(){openWa(calcText())});
+$('#sticky-wa').addEventListener('click',function(){openWa(calcText())});
+$('#reset-calc').addEventListener('click',function(){
+  S={};
+  $$('#groups input').forEach(function(i){if(i.type==='checkbox')i.checked=false;else i.value=''});
   recalc();
-  if(location.hash==='#calculator') openCalc(false);
-  window.addEventListener('hashchange',function(){
-    if(location.hash==='#calculator') openCalc(true);
-  });
-}
+  toast('Поля очищены');
+});
 
-initVolume();
-initCalc();
-var y=$('#year'); if(y) y.textContent=new Date().getFullYear();
+/* Открытие и закрытие калькулятора */
+var calcSec=$('#calculator'),sticky=$('#sticky'),calcVisible=false;
+function updateSticky(){
+  var show=!calcSec.hidden&&!calcVisible;
+  sticky.classList.toggle('show',show);
+  document.body.classList.toggle('sticky-on',show);
+}
+function openCalc(){
+  calcSec.hidden=false;
+  updateSticky();
+  calcSec.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+function closeCalc(){
+  calcSec.hidden=true;
+  updateSticky();
+  if(location.hash==='#calculator'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+}
+['#calc-x','#close-bottom','#sticky-x'].forEach(function(s){$(s).addEventListener('click',closeCalc)});
+document.addEventListener('click',function(e){
+  var t=e.target.closest('a[href="#calculator"],[data-open-calc]');
+  if(!t)return;
+  e.preventDefault();
+  openCalc();
+  if(history.replaceState)history.replaceState(null,'','#calculator');
+});
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){calcVisible=es[0].isIntersecting;updateSticky()},{threshold:.15}).observe(calcSec);
+}
+recalc();
+if(location.hash==='#calculator')openCalc();
+
+/* Карточки «Узнаёте себя?» */
+$$('.pcard').forEach(function(c){
+  function toggleCard(){
+    var o=c.classList.toggle('open');
+    c.setAttribute('aria-expanded',o?'true':'false');
+  }
+  c.addEventListener('click',toggleCard);
+  c.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCard()}
+  });
+});
+
+/* Кнопка «Наверх» */
+var topBtn=$('#toTop');
+window.addEventListener('scroll',function(){topBtn.classList.toggle('show',window.scrollY>500)},{passive:true});
+topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
 })();
 </script>
 </body>
