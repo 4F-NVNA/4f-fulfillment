@@ -1192,35 +1192,27 @@ updateFloat();
 if(location.hash==='#calculator'){setTimeout(function(){openCalc(true);},300);}
 })();
 </script>
-/* ---- Форма заявки ---- */
-/* Для прямой отправки заявок укажите адрес обработчика (например, Formspree). Пока пусто: заявка копируется и открывается Telegram. */
-var FORM_ENDPOINT='';
-var lForm=$('#lead-form'),lDone=$('#lead-done');
-$$('[data-promo]').forEach(function(a){
-  a.addEventListener('click',function(){$('#lf-promo').value=a.getAttribute('data-promo');});
+<script>
+try{
+var rvs=[].slice.call(document.querySelectorAll('.tcard,.step,.pcard'));
+rvs.forEach(function(el){
+  el.classList.add('rv');
+  var i=[].indexOf.call(el.parentNode.children,el);
+  el.style.setProperty('--d',(Math.min(i,6)*0.07)+'s');
 });
-function leadDone(sent){
-  $('#lead-done-text').textContent=sent
-    ?'Ответим в течение 10 минут (с 9:00 до 21:00 по Москве). Заявки после 21:00 обработаем утром. Хотите быстрее? Напишите нам в Telegram.'
-    :'Текст заявки скопирован, Telegram открыт: вставьте текст в чат и отправьте. Ответим в течение 10 минут (с 9:00 до 21:00 по Москве). Заявки после 21:00 обработаем утром.';
-  lForm.hidden=true;lDone.hidden=false;
-  lDone.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+if('IntersectionObserver' in window){
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io2.unobserve(e.target);}});},{threshold:.12});
+  rvs.forEach(function(el){io2.observe(el);});
 }
-lForm.addEventListener('submit',function(e){
-  e.preventDefault();
-  if($('#lf-hp').value)return;
-  var d={name:$('#lf-name').value.trim(),contact:$('#lf-contact').value.trim(),marketplace:$('#lf-mp').value,promo:$('#lf-promo').value||'Не выбрано'};
-  var text='Здравствуйте! Заявка с сайта 4F.\nИмя: '+d.name+'\nКонтакт: '+d.contact+'\nМаркетплейс: '+d.marketplace+'\nАкция: '+d.promo;
-  var btn=$('#lf-submit');
-  btn.disabled=true;
-  if(FORM_ENDPOINT){
-    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-      .then(function(r){if(!r.ok)throw new Error('http');leadDone(true);})
-      .catch(function(){btn.disabled=false;toast('Не удалось отправить. Напишите нам в Telegram или позвоните.');});
-  }else{
-    openTg(text);leadDone(false);
-  }
-});
-
-/* ---- Запуск ---- */
+setTimeout(function(){rvs.forEach(function(el){el.classList.add('seen');});},4000);
+document.addEventListener('pointerdown',function(e){
+  var c=e.target.closest&&e.target.closest('.rv,.tl-row,.btn,.hicon');
+  if(!c)return;
+  c.classList.add('live');
+  clearTimeout(c._lt);
+  c._lt=setTimeout(function(){c.classList.remove('live');},900);
+},{passive:true});
+}catch(err){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('seen');});}
+</script>
+</body>
 </html>
