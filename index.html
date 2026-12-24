@@ -79,6 +79,7 @@ h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 10px;line-height:1.15;letter-sp
 h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;margin:18px 0;font-weight:800;letter-spacing:-.5px;animation:rise .7s ease both}
 h1 span{color:var(--o)}
 .hero-desc{font-size:clamp(17px,2vw,19px);line-height:1.55;color:rgba(255,255,255,.9);max-width:640px;margin:0;animation:rise .8s ease both}
+.hero-sub{font-size:clamp(20px,2.6vw,26px);font-weight:700;color:#ffb88a;margin:-4px 0 14px;animation:rise .75s ease both}
 .choose-label{margin:30px 0 14px;font-size:19px;font-weight:700;color:#fff}
 .tp-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px}
 .tp{position:relative;display:flex;gap:14px;align-items:center;text-align:left;padding:18px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);color:#fff;cursor:pointer;font-family:inherit;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;backdrop-filter:blur(6px)}
@@ -109,6 +110,36 @@ body[data-aud] .tp-hint{display:none}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .hero-note{margin:18px 0 0;font-size:16px;color:rgba(255,255,255,.88)}
 .pill{display:inline-block;margin-top:12px;background:rgba(255,255,255,.12);padding:10px 14px;border-radius:12px;font-size:15px}
+a.pill{text-decoration:none;color:#fff;transition:background .2s}
+a.pill:hover{background:rgba(255,255,255,.22)}
+
+/* ---------- Стартовые условия и расписание ---------- */
+.ogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ocard p{margin:0 0 4px}
+a.linkbtn{display:inline-block;text-decoration:none;margin-top:10px}
+a.linkbtn:hover{text-decoration:underline}
+.sched{margin-top:36px;scroll-margin-top:120px}
+.sched h3{font-size:24px;margin:0 0 6px}
+.sched p{margin:0 0 16px}
+.tbl-wrap{overflow-x:auto}
+.stbl{width:100%;max-width:640px;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stbl th,.stbl td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:17px}
+.stbl th{background:var(--o-soft);font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.stbl tr:last-child td{border-bottom:0}
+.stbl td:first-child{font-weight:700}
+
+/* ---------- Форма заявки ---------- */
+.lead-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;max-width:860px}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead-form label{font-size:14px;color:var(--mut);font-weight:600;display:grid;gap:6px}
+.lead-form label small{font-weight:400;font-size:13px}
+.lead-form .lf-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;font-weight:500;line-height:1.45}
+.lead-form .lf-consent input{margin-top:2px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-done h3{font-size:24px;margin:0 0 8px}
+.lead-done p{color:var(--mut);font-size:17px;margin:0 0 16px}
+.copy a{color:inherit;text-decoration:underline}
+@media (max-width:640px){.lf-grid,.ogrid{grid-template-columns:1fr}.lead-box{padding:20px}}
 
 /* ---------- Дорожки ---------- */
 .track{padding:72px 0;background:#fff;animation:rise .6s ease both}
@@ -298,8 +329,10 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
   <div class="wrap hdr">
     <a class="logo" href="index.html">4F <span>FULFILLMENT</span></a>
     <nav class="nav" aria-label="Основное меню">
+      <a href="#offers">Условия</a>
       <a href="#calculator">Калькулятор</a>
       <a href="#volume">Объём единицы</a>
+      <a href="#lead">Заявка</a>
       <a href="#contacts">Контакты</a>
     </nav>
     <div class="hcontacts">
@@ -316,7 +349,8 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
     <div class="hero-in">
       <span class="eyebrow">Склад в Домодедово</span>
       <h1>Фулфилмент для <span>Wildberries и Ozon</span></h1>
-      <p class="hero-desc">Приёмка, маркировка, упаковка и отгрузка по схемам FBS и FBO. Работаем с продавцами из России и стран СНГ. Принимаем партии от 100 единиц.</p>
+      <p class="hero-sub">Сроки и ответственность в договоре</p>
+      <p class="hero-desc">Начните с пилотной партии от 100 единиц: приёмка, маркировка, упаковка и сдача заказов на маркетплейс по схемам FBS и FBO. Работаем с продавцами из России и стран СНГ.</p>
 
       <p class="choose-label">С чего начнём? Выберите вашу ситуацию</p>
       <div class="tp-row">
@@ -345,8 +379,8 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
         <a class="btn btn-d" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Написать в Telegram</a>
         <a class="btn btn-d" href="#calculator" data-open-calc>Рассчитать стоимость →</a>
       </div>
-      <p class="hero-note">Ответим в течение 10 минут, работаем 7 дней в неделю.</p>
-      <span class="pill">Первая приёмка — бесплатно при поставке более 1 000 единиц товара.</span>
+      <p class="hero-note">Ответим в течение 10 минут, ежедневно с 9:00 до 21:00 по Москве.</p>
+      <a class="pill" href="#offers">Бесплатная приёмка от 1 000 единиц или скидка 10% на первую партию →</a>
     </div>
   </div>
 </section>
@@ -360,7 +394,7 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
       <p>Четыре шага от звонка до первой отгрузки. На каждом шаге вы знаете, что будет дальше.</p>
     </div>
     <div class="steps reveal">
-      <div class="step"><span class="n">01</span><h3>Звонок или сообщение</h3><p>Расскажете, что продаёте и на каких маркетплейсах. Ответим в течение 10 минут.</p></div>
+      <div class="step"><span class="n">01</span><h3>Звонок или сообщение</h3><p>Расскажете, что продаёте и на каких маркетплейсах.</p></div>
       <div class="step"><span class="n">02</span><h3>Разбор товара и расчёт</h3><p>Смотрим габариты и категорию, подбираем схему FBS или FBO. Стоимость считаем в калькуляторе.</p></div>
       <div class="step"><span class="n">03</span><h3>Первая партия</h3><p>Привозите товар (партии от 100 единиц). Проверяем приёмку и работу с остатками, вы видите результат.</p></div>
       <div class="step"><span class="n">04</span><h3>Первая отгрузка</h3><p>Собираем и отправляем заказы на маркетплейс. Дальше работаем по согласованному графику.</p></div>
@@ -395,14 +429,17 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
     </div>
     <div class="tgrid reveal">
       <div class="tcard">
-        <span class="iw a-bob"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg></span>
-        <h3>Один склад для WB и Ozon</h3>
-        <p>Отгружаем заказы на разные маркетплейсы из единого стока, не замораживая товар на площадках.</p>
+        <span class="iw a-bob"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Возмещение потерь и порчи</h3>
+        <p>Потери и порчу по нашей вине возмещаем по закупочной цене в течение 14 рабочих дней.</p>
       </div>
       <div class="tcard">
         <span class="iw a-beat"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
         <h3>Остатки в личном кабинете</h3>
         <p>Личный кабинет WMS «Целиком»: видно, сколько товара сейчас на складе.</p>
+        <!-- Когда будет готов пример отчёта, раскомментируйте:
+        <img src="wms-report.jpg" alt="Пример отчёта в личном кабинете WMS «Целиком»" loading="lazy" style="margin-top:12px;border-radius:12px;border:1px solid var(--line)">
+        -->
       </div>
       <div class="tcard">
         <span class="iw a-sway"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span>
@@ -411,8 +448,8 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
       </div>
       <div class="tcard">
         <span class="iw a-spin"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <h3>Работаем 7 дней в неделю</h3>
-        <p>Отвечаем в течение 10 минут на звонок, сообщение в Telegram или WhatsApp.</p>
+        <h3>Сдача на маркетплейс дважды в день</h3>
+        <p>В 11:00 и в 20:00. <a href="#schedule">Расписание по времени приёма</a></p>
       </div>
     </div>
 
@@ -424,8 +461,6 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
         <ul class="ticks">
           <li>Партии от 100 единиц</li>
           <li>Приёмка за 24 часа с момента поступления товара на склад</li>
-          <li>Учёт в WMS «Целиком»</li>
-          <li>Отгрузка на Wildberries и Ozon с одного склада</li>
         </ul>
       </div>
     </div>
@@ -439,6 +474,49 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
 <div class="banner">
   <div class="wrap"><b>Единый склад:</b> используйте один склад для интернет-магазина и маркетплейсов. Видите остатки в одном месте и не замораживаете товар на складах площадок.</div>
 </div>
+
+<section class="section alt" id="offers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Стартовые условия</span>
+      <h2>Выберите, как начать</h2>
+      <p>Акции не суммируются: подходящую выберете при заявке.</p>
+    </div>
+    <div class="ogrid reveal">
+      <div class="tcard ocard">
+        <span class="iw a-sway"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span>
+        <h3>Крупная партия</h3>
+        <p>Бесплатная приёмка при поставке от 1 000 единиц.</p>
+        <a class="linkbtn" href="#lead" data-promo="Бесплатная приёмка (от 1 000 единиц)">Выбрать →</a>
+      </div>
+      <div class="tcard ocard">
+        <span class="iw a-beat"><svg class="ico" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>
+        <h3>Первая партия</h3>
+        <p>Скидка 10% на весь фулфилмент первой партии: приёмка, хранение, сборка и упаковка. Для партии любого размера от 100 единиц.</p>
+        <a class="linkbtn" href="#lead" data-promo="Скидка 10% на первую партию">Выбрать →</a>
+      </div>
+    </div>
+    <div class="sched reveal" id="schedule">
+      <h3>Сдача заказов на маркетплейс</h3>
+      <p class="muted">Сдаём дважды в день: в 11:00 и в 20:00.</p>
+      <div class="tbl-wrap">
+        <table class="stbl">
+          <thead><tr><th>Заказ принят</th><th>Сдан на маркетплейс</th></tr></thead>
+          <tbody>
+            <tr><td>До 10:00</td><td>В 11:00</td></tr>
+            <tr><td>С 10:00 до 19:00</td><td>В 20:00</td></tr>
+            <tr><td>После 19:00</td><td>На следующий день в 11:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Отзывы с Авито: раскомментируйте и заполните только реальными данными
+    <div class="tgrid" style="margin-top:36px">
+      <div class="tcard"><h3>[Имя или магазин]</h3><p>[Текст отзыва]</p><p><a href="[ссылка на профиль Авито]" target="_blank" rel="noopener">Отзыв на Авито, [дата]</a></p></div>
+    </div>
+    -->
+  </div>
+</section>
 
 <section class="section" id="problems">
   <div class="wrap">
@@ -463,7 +541,7 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
         <span class="iw iw-e a-bob"><svg class="ico" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
         <h3>Не видно, сколько товара на складе</h3>
         <p class="pain">Остатки разбросаны, цифры расходятся, а вопросы теряются в мессенджерах.</p>
-        <div class="sol"><p><b>Как решаем:</b> остатки видно в личном кабинете WMS «Целиком». Все вопросы по товару в одном месте, ответ в течение 10 минут.</p></div>
+        <div class="sol"><p><b>Как решаем:</b> остатки видно в личном кабинете. Все вопросы по товару — в одном месте.</p></div>
         <span class="more">Как мы решаем</span>
       </div>
       <div class="pcard" role="button" tabindex="0" aria-expanded="false">
@@ -558,19 +636,23 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
     <div class="faq reveal">
       <details>
         <summary>Я новичок. С чего начать?</summary>
-        <p>Позвоните или напишите в Telegram или WhatsApp. Ответим в течение 10 минут, разберём ваш товар и подскажем, подходит ли FBS или FBO. Что подготовить к звонку, написано в разделе «Проведём за руку».</p>
+        <p>Позвоните или напишите в Telegram или WhatsApp. Разберём ваш товар и подскажем, подходит ли FBS или FBO. Что подготовить к звонку, написано в разделе «Проведём за руку».</p>
       </details>
       <details>
         <summary>Меня уже подводил другой ФФ. Почему вам можно верить?</summary>
-        <p>Не просим верить на слово. Сроки обработки и ответственность за потерю и порчу фиксируем в договоре, остатки видно в личном кабинете WMS «Целиком», а начать можно с первой партии и проверить работу.</p>
+        <p>Не просим верить на слово. Сроки обработки и ответственность за потерю и порчу фиксируем в договоре, остатки видно в личном кабинете, а начать можно с первой партии и проверить работу.</p>
       </details>
       <details>
         <summary>Что будет, если товар потеряют или испортят?</summary>
-        <p>Ответственность за потерю и порчу прописываем в договоре до начала работы. Условия обсуждаем заранее, а не после инцидента.</p>
+        <p>Потери и порчу по нашей вине возмещаем по закупочной цене в течение 14 рабочих дней. Условия прописаны в договоре и обсуждаются до начала работы.</p>
       </details>
       <details>
         <summary>Можно начать с небольшой партии?</summary>
         <p>Принимаем партии от 100 единиц. Первую партию используем как пилот: проверяете приёмку, работу с остатками и отгрузку, и только потом увеличиваете объём.</p>
+      </details>
+      <details>
+        <summary>Какие условия действуют для новых клиентов?</summary>
+        <p>При поставке от 1 000 единиц приёмка бесплатна. Для партии любого размера (от 100 единиц) можно выбрать скидку 10% на весь фулфилмент первой партии. Акции не суммируются.</p>
       </details>
       <details>
         <summary>Как быстро принимаете товар?</summary>
@@ -584,10 +666,54 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
   </div>
 </section>
 
+<section class="section alt" id="lead">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Заявка</span>
+      <h2>Оставьте заявку</h2>
+      <p>Расскажите, где продаёте. Подберём схему работы и назовём стоимость.</p>
+    </div>
+    <div class="lead-box reveal">
+      <form id="lead-form" class="lead-form">
+        <div class="lf-grid">
+          <label>Имя<input class="inp" id="lf-name" type="text" autocomplete="name" required maxlength="80"></label>
+          <label>Телефон или Telegram<input class="inp" id="lf-contact" type="text" autocomplete="tel" required maxlength="80"></label>
+          <label>Маркетплейс
+            <select class="inp" id="lf-mp" required>
+              <option value="">Выберите</option>
+              <option>Wildberries</option>
+              <option>Ozon</option>
+              <option>Wildberries и Ozon</option>
+              <option>Пока не знаю</option>
+            </select>
+          </label>
+          <label>Какая акция вам подходит
+            <select class="inp" id="lf-promo">
+              <option value="">Выберите (необязательно)</option>
+              <option>Бесплатная приёмка (от 1 000 единиц)</option>
+              <option>Скидка 10% на первую партию</option>
+              <option>Пока не знаю</option>
+            </select>
+            <small>Акции не суммируются</small>
+          </label>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input id="lf-hp" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label class="lf-consent"><input type="checkbox" id="lf-consent" required><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
+        <button type="submit" class="btn btn-o" id="lf-submit">Отправить заявку</button>
+      </form>
+      <div class="lead-done" id="lead-done" hidden aria-live="polite">
+        <h3>Спасибо, заявка получена!</h3>
+        <p id="lead-done-text"></p>
+        <a class="btn btn-o" href="https://t.me/F1rstFamilyFulFillment" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap reveal">
     <h2>Разберём вашу ситуацию за один звонок</h2>
-    <p>Расскажете про товар и маркетплейсы, а мы назовём стоимость и сроки. Ответим в течение 10 минут, работаем 7 дней в неделю.</p>
+    <p>Расскажете про товар и маркетплейсы, а мы назовём стоимость и сроки. Ответим в течение 10 минут, ежедневно с 9:00 до 21:00 по Москве.</p>
     <a class="bigphone" href="tel:+79776946400">+7 (977) 694-64-00</a>
     <div class="btnrow">
       <a class="btn btn-o" href="tel:+79776946400">Позвонить</a>
@@ -610,6 +736,8 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
         <h4>Разделы</h4>
         <a href="#calculator">Калькулятор стоимости</a>
         <a href="#volume">Объём единицы</a>
+        <a href="#offers">Стартовые условия</a>
+        <a href="#lead">Оставить заявку</a>
         <a href="#faq">Частые вопросы</a>
       </div>
       <div>
@@ -624,7 +752,7 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
         <a href="https://wa.me/79776946400" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
-    <div class="copy">© <span id="year"></span> 4F FULFILLMENT</div>
+    <div class="copy">© <span id="year"></span> 4F FULFILLMENT · <a href="privacy.html">Политика обработки персональных данных</a></div>
   </div>
 </footer>
 
@@ -965,6 +1093,36 @@ if(reduced||!('IntersectionObserver' in window)){
   },{threshold:0.1});
   rv.forEach(function(el){io.observe(el);});
 }
+
+/* ---- Форма заявки ---- */
+/* Для прямой отправки заявок укажите адрес обработчика (например, Formspree). Пока пусто: заявка копируется и открывается Telegram. */
+var FORM_ENDPOINT='';
+var lForm=$('#lead-form'),lDone=$('#lead-done');
+$$('[data-promo]').forEach(function(a){
+  a.addEventListener('click',function(){$('#lf-promo').value=a.getAttribute('data-promo');});
+});
+function leadDone(sent){
+  $('#lead-done-text').textContent=sent
+    ?'Ответим в течение 10 минут (с 9:00 до 21:00 по Москве). Заявки после 21:00 обработаем утром. Хотите быстрее? Напишите нам в Telegram.'
+    :'Текст заявки скопирован, Telegram открыт: вставьте текст в чат и отправьте. Ответим в течение 10 минут (с 9:00 до 21:00 по Москве). Заявки после 21:00 обработаем утром.';
+  lForm.hidden=true;lDone.hidden=false;
+  lDone.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+}
+lForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  if($('#lf-hp').value)return;
+  var d={name:$('#lf-name').value.trim(),contact:$('#lf-contact').value.trim(),marketplace:$('#lf-mp').value,promo:$('#lf-promo').value||'Не выбрано'};
+  var text='Здравствуйте! Заявка с сайта 4F.\nИмя: '+d.name+'\nКонтакт: '+d.contact+'\nМаркетплейс: '+d.marketplace+'\nАкция: '+d.promo;
+  var btn=$('#lf-submit');
+  btn.disabled=true;
+  if(FORM_ENDPOINT){
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){if(!r.ok)throw new Error('http');leadDone(true);})
+      .catch(function(){btn.disabled=false;toast('Не удалось отправить. Напишите нам в Telegram или позвоните.');});
+  }else{
+    openTg(text);leadDone(false);
+  }
+});
 
 /* ---- Запуск ---- */
 renderGroups();
