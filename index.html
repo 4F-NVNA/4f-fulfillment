@@ -874,8 +874,8 @@ function copyText(text){
 }
 function openTg(text){
   copyText(text);
-  window.open(TG,'_blank','noopener');
-  toast('Текст скопирован. В Telegram вставьте его (Ctrl+V или «Вставить»).');
+  window.open(TG+'?text='+encodeURIComponent(text),'_blank','noopener');
+  toast('Сообщение подставлено в чат. Если поле пустое, вставьте скопированный текст.');
 }
 function openWa(text){
   window.open(WA+'?text='+encodeURIComponent(text),'_blank','noopener');
