@@ -321,6 +321,57 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
   .sticky{right:12px;bottom:266px}
   .checklist{padding:22px}
 }
+
+/* ---------- Живая анимация: касание и наведение ---------- */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.a-bob .ico,.a-sway .ico,.a-beat .ico,.a-spin .ico{animation:none}
+.iw{transition:background .3s,color .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.rv{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.js .rv:not(.seen){opacity:0}
+.js .rv.seen{opacity:1;animation:rise .6s var(--d,0s) ease backwards}
+.rv:hover,.rv.live{transform:translateY(-6px);box-shadow:0 16px 34px rgba(23,23,28,.10);border-color:#f2c9ab}
+.rv:active{transform:translateY(-2px) scale(.985)}
+.rv:hover .iw,.rv.live .iw{background:var(--o);color:#fff;transform:rotate(-6deg) scale(1.1)}
+.rv:hover .iw .ico,.rv.live .iw .ico{animation:pop .6s ease}
+.rv:hover .a-bob .ico,.rv.live .a-bob .ico{animation:bob .55s ease-in-out 2}
+.rv:hover .a-sway .ico,.rv.live .a-sway .ico{animation:sway .6s ease-in-out 2}
+.rv:hover .a-beat .ico,.rv.live .a-beat .ico{animation:beat .5s ease-in-out 3}
+.rv:hover .a-spin .ico,.rv.live .a-spin .ico{animation:spin 1.1s ease-in-out 1}
+.step .n{transition:background .3s,color .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.step.rv:hover .n,.step.rv.live .n{background:var(--o);color:#fff;transform:scale(1.12) rotate(-5deg)}
+.hicon:hover .ico,.hicon.live .ico{animation:sway .5s ease 2}
+.btn.live{transform:scale(.97)}
+.btn-o:hover{box-shadow:0 10px 24px rgba(255,106,19,.35)}
+.btn:active{transform:scale(.97)}
+.faq details[open] p{animation:rise .35s ease both}
+.faq summary::after{transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.big{font-size:42px;font-weight:800;color:var(--o);line-height:1;margin:2px 0 10px;letter-spacing:-1px}
+.big small{font-size:18px;font-weight:700;letter-spacing:0;color:var(--mut)}
+.rv:hover .big,.rv.live .big{animation:pop .6s ease}
+a.linkbtn::after{content:'';display:inline-block;transition:transform .25s}
+.rv:hover a.linkbtn,.rv.live a.linkbtn{transform:translateX(4px)}
+
+/* Инфографика расписания */
+.tl{display:grid;gap:12px;max-width:760px}
+.tl-row{display:grid;grid-template-columns:140px 1fr auto;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.tl-row:hover,.tl-row.live{transform:translateX(6px);box-shadow:0 10px 24px rgba(23,23,28,.08);border-color:#f2c9ab}
+.tl-t{font-weight:700;font-size:16px}
+.tl-bar{height:12px;border-radius:999px;background:var(--o-soft);overflow:hidden;position:relative}
+.tl-bar i{display:block;height:100%;border-radius:999px;margin-left:var(--ml,0);width:var(--w);background:linear-gradient(90deg,var(--o),#ffb27a);transition:width 1.1s cubic-bezier(.2,.8,.2,1) .2s}
+.js .tl:not(.in) .tl-bar i{width:0}
+.tl-chip{background:var(--o);color:#fff;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;white-space:nowrap;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tl-row:hover .tl-chip,.tl-row.live .tl-chip{transform:scale(1.1)}
+.tl-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding:0 4px;margin-top:-4px}
+@media (max-width:640px){
+  .tl-row{grid-template-columns:1fr auto}
+  .tl-bar{grid-column:1/-1;order:3}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .rv:not(.seen){opacity:1}
+  .rv,.rv *,.tl-row,.tl-row *,.iw,.iw *{animation:none!important;transition:none!important}
+  .rv:hover,.rv.live{transform:none}
+}
 </style>
 </head>
 <body>
@@ -485,12 +536,14 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
     <div class="ogrid reveal">
       <div class="tcard ocard">
         <span class="iw a-sway"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span>
+        <div class="big">от 1 000<small> ед.</small></div>
         <h3>Крупная партия</h3>
         <p>Бесплатная приёмка при поставке от 1 000 единиц.</p>
         <a class="linkbtn" href="#lead" data-promo="Бесплатная приёмка (от 1 000 единиц)">Выбрать →</a>
       </div>
       <div class="tcard ocard">
         <span class="iw a-beat"><svg class="ico" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>
+        <div class="big">−10%</div>
         <h3>Первая партия</h3>
         <p>Скидка 10% на весь фулфилмент первой партии: приёмка, хранение, сборка и упаковка. Для партии любого размера от 100 единиц.</p>
         <a class="linkbtn" href="#lead" data-promo="Скидка 10% на первую партию">Выбрать →</a>
@@ -499,7 +552,13 @@ footer{background:#0f0f13;color:rgba(255,255,255,.78);padding:52px 0 34px;font-s
     <div class="sched reveal" id="schedule">
       <h3>Сдача заказов на маркетплейс</h3>
       <p class="muted">Сдаём дважды в день: в 11:00 и в 20:00.</p>
-      <div class="tbl-wrap">
+      <div class="tl reveal" role="img" aria-label="Заказ до 10:00 сдаём в 11:00, с 10:00 до 19:00 в 20:00, после 19:00 на следующий день в 11:00">
+        <div class="tl-row"><span class="tl-t">До 10:00</span><div class="tl-bar"><i style="--ml:0%;--w:42%"></i></div><span class="tl-chip">11:00</span></div>
+        <div class="tl-row"><span class="tl-t">10:00–19:00</span><div class="tl-bar"><i style="--ml:42%;--w:37%"></i></div><span class="tl-chip">20:00</span></div>
+        <div class="tl-row"><span class="tl-t">После 19:00</span><div class="tl-bar"><i style="--ml:79%;--w:21%"></i></div><span class="tl-chip">завтра 11:00</span></div>
+        <div class="tl-axis" aria-hidden="true"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      </div>
+      <div class="tbl-wrap sr-only">
         <table class="stbl">
           <thead><tr><th>Заказ принят</th><th>Сдан на маркетплейс</th></tr></thead>
           <tbody>
@@ -1133,5 +1192,35 @@ updateFloat();
 if(location.hash==='#calculator'){setTimeout(function(){openCalc(true);},300);}
 })();
 </script>
-</body>
+/* ---- Форма заявки ---- */
+/* Для прямой отправки заявок укажите адрес обработчика (например, Formspree). Пока пусто: заявка копируется и открывается Telegram. */
+var FORM_ENDPOINT='';
+var lForm=$('#lead-form'),lDone=$('#lead-done');
+$$('[data-promo]').forEach(function(a){
+  a.addEventListener('click',function(){$('#lf-promo').value=a.getAttribute('data-promo');});
+});
+function leadDone(sent){
+  $('#lead-done-text').textContent=sent
+    ?'Ответим в течение 10 минут (с 9:00 до 21:00 по Москве). Заявки после 21:00 обработаем утром. Хотите быстрее? Напишите нам в Telegram.'
+    :'Текст заявки скопирован, Telegram открыт: вставьте текст в чат и отправьте. Ответим в течение 10 минут (с 9:00 до 21:00 по Москве). Заявки после 21:00 обработаем утром.';
+  lForm.hidden=true;lDone.hidden=false;
+  lDone.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+}
+lForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  if($('#lf-hp').value)return;
+  var d={name:$('#lf-name').value.trim(),contact:$('#lf-contact').value.trim(),marketplace:$('#lf-mp').value,promo:$('#lf-promo').value||'Не выбрано'};
+  var text='Здравствуйте! Заявка с сайта 4F.\nИмя: '+d.name+'\nКонтакт: '+d.contact+'\nМаркетплейс: '+d.marketplace+'\nАкция: '+d.promo;
+  var btn=$('#lf-submit');
+  btn.disabled=true;
+  if(FORM_ENDPOINT){
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){if(!r.ok)throw new Error('http');leadDone(true);})
+      .catch(function(){btn.disabled=false;toast('Не удалось отправить. Напишите нам в Telegram или позвоните.');});
+  }else{
+    openTg(text);leadDone(false);
+  }
+});
+
+/* ---- Запуск ---- */
 </html>
